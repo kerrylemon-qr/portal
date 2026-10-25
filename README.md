@@ -24,6 +24,34 @@ This is a **review prototype**. It uses visual Direction A ("Gallery Label") fro
 | `note` | `text` | small side note |
 | `table` | `columns`, `rows` | e.g. the "You said, I changed" log (stacks into cards on phones) |
 
+## Accessibility (screen readers)
+
+Blind and partially sighted visitors will use this with a screen reader (VoiceOver on iPhone, TalkBack on Android). Keep these rules whenever content or design changes:
+
+- **Every image needs alt text.** Image blocks look like this:
+  ```json
+  { "type": "image", "src": "assets/img/ark-oval-1.jpg", "alt": "…", "caption": "…", "placeholder": "…" }
+  ```
+  - `src` stays `null` until the real image exists. The page then shows a placeholder, which screen readers announce as "Image coming soon: …".
+  - When `src` is set, `alt` **must** be filled in. Missing alt text shows a warning in the browser console.
+  - Use `"decorative": true` only for purely decorative images (screen readers skip them).
+- **How to write alt text:** describe what matters in the image for this page, in 1–2 plain sentences. Don't start with "Image of" or "Photo of". Include any visible text, and name people only if they've agreed to be named. If the caption already says it, the alt text shouldn't repeat it word for word. Claude drafts alt text for each new image; Victoria/Kerry approve it.
+- **Handwritten words** (Tori, in `assets/tori/`) are images, so each has alt text giving the same words.
+- **Every screen has exactly one heading (h1).** When the screen changes, focus moves to that heading so the screen reader announces where you are.
+- **The Back button says where it goes** (e.g. "Back to the index"). Page tabs say "page 1 of 2", and finished pathways say ", seen".
+- **Colour is never the only cue**, and arrows, ticks and colour chips are hidden from screen readers (their meaning is in the text).
+- External links say "(opens in a new tab)".
+- The "You said, I changed" table keeps its row and column meaning when it turns into cards on phones.
+- Motion is switched off for visitors who set "reduce motion" on their phone.
+- Checked with axe-core (WCAG 2.2 AA): no issues on any screen at phone or desktop size (24 Oct 2026).
+
+### Images waiting for real files and alt text
+| Where | Image |
+|---|---|
+| Landing | Illustration of PORTAL by Sabrina |
+| Ark Oval | Photos from the Ark Oval workshop |
+| Associate artist | Photo of Jenny Camp |
+
 ## Run locally
 
 ```bash

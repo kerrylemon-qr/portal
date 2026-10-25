@@ -64,6 +64,13 @@ h1 { font-size: clamp(28px, 7vw, 40px); font-weight: 300; line-height: 1.15; mar
 h2 { font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; margin: 0; }
 p { margin: 0 0 16px; }
 .lead { font-size: 15px; color: #333; }
+h1[tabindex="-1"]:focus { outline: none; } /* focus is moved here for screen readers on each screen change */
+.byline { margin: 0 0 16px; }
+.byline span { display: block; font-weight: 500; font-size: 14px; }
+.fig { margin: 0; }
+.fig img { width: 100%; height: auto; margin: 0 0 20px; }
+.fig .caption { margin-top: -12px; }
+.ttl-link { text-decoration: none; }
 .tori { height: 28px; width: auto; margin: 2px 0 4px; }
 .tori.small { height: 20px; }
 .chip { width: 10px; height: 10px; border-radius: 2px; flex: none; display: inline-block; }

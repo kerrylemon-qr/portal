@@ -42,7 +42,7 @@ The CSS name is the Figma **code syntax** (Figma: variable → Edit → Code syn
 | Accents (signpost colours) | `--colour-accent-teal` · `-navy` · `-pink` · `-lilac` |
 | Spacing | `--spacing-3xs` 4 · `2xs` 6 · `xs` 8 · `sm` 10 · `md` 12 · `lg` 16 · `xl` 20 · `2xl` 24 · `3xl` 48 · `4xl` 80 |
 | Layout | `--layout-page-margin-phone` 24 · `--layout-page-margin-desktop` 48 · `--layout-content-max-width` 720 · `--layout-sidebar-width` 340 |
-| Size | `--size-button-height` 52 · `--size-logo-height` 22 · `--size-portrait-badge` 92 |
+| Size | `--size-button-height` 52 · `--size-logo-height` 22 (phones) · `--size-logo-height-desktop` 32 · `--size-portrait-badge` 92 |
 | Shape | `--shape-line-width` 1 · `--shape-grid-line-width` 0.5 |
 
 There are no corner-radius tokens: nothing in this system has rounded corners.
@@ -71,7 +71,7 @@ Class names match the Figma component names (kebab-case, with `__part` for the l
 | Figma component | Class | Notes |
 |---|---|---|
 | Icon/Arrow right, Arrow left, Home, Tick | `.icon` (inline SVG) | 16px, 1.6px stroke, sits on the text baseline. Always `aria-hidden`. |
-| Top bar (Menu=Shown / Hidden) | `.top-bar`, `__logo`, `__menu` | Phones, plus the desktop landing screen and main menu. Hidden menu link = `hidden` attribute. |
+| Top bar (Menu=Shown / Hidden, Size=Phone / Desktop) | `.top-bar`, `__logo`, `__menu` | Phones, plus the desktop landing screen and main menu. Hidden menu link = `hidden` attribute. |
 | Side index, Side row (Default / Current / Seen) | `.side-index`, `.side-row` | Desktop content pages. Current = `aria-current="page"`. Seen = tick. |
 | Eyebrow | `.eyebrow` | Pathway name above the title. No colour chips. |
 | Page heading (Phone / Desktop) | `.page-heading`, `__count`, `__title`, `__subheading` | The title switches from page-sm to page-lg at 960px. |
@@ -85,7 +85,7 @@ Class names match the Figma component names (kebab-case, with `__part` for the l
 | Placeholder/Content | `.placeholder-content` | Red: content that hasn't arrived yet. |
 | List item | `.list` > `.list-item` | Numbered steps. |
 | Image (State=Image / Placeholder, Grid=None / Blocks) | `.image`, `.image__img`, `.image__placeholder`, `.image--framed`, `.image--inset` | Images keep their own shape and are never cropped. `--framed` = Grid=Blocks: inset by `spacing/2xl` with the Photo grid behind and a 1px outline in the grid colour. `--inset` lines a second image up under a framed one. |
-| Photo grid (Style=Blocks; Size=Tall / Wide / Small / Landscape) | `.photo-grid .photo-grid--tall` … | Uneven-edged grid behind photos. Drawn from `grids/*.svg` as a mask, so it takes `--photo-grid-colour`. |
+| Photo grid (Style=Blocks; Size=Tall / Wide / Small / Landscape; Pattern=1–4) | `.photo-grid .photo-grid--tall` … `--landscape`, `--landscape-2`, `-3`, `-4` | Uneven-edged grid behind photos. Drawn from `grids/*.svg` as a mask, so it takes `--photo-grid-colour`. Landscape (behind lone images) has 4 patterns with different ragged edges and hatch blocks, so neighbouring pages look different. |
 | Profile (Grid=Blocks) | `.profile`, `__portrait`, `__badge` | Portrait, B Corp badge on its corner, Small grid behind. |
 | Photo gallery (layout A) | `.photo-gallery`, `__stage`, `__photo` | Up to 4 photos scattered over the grid (Tall on phones, Wide on desktop), credit underneath. Matches the Ark Oval screen. |
 | Picker card (Default / Seen) | `.picker` > `.picker-card` | Illustration is the button; 2 columns on phones, 4 on desktop. |
@@ -109,7 +109,7 @@ If a QR needs something the system doesn't have, add it in Figma first (a new to
 
 ## 4. Photo grids
 
-`build.py` draws the four Blocks grids from the cell maps in `GRIDS` (40px cells, 1px lines, hatched blocks with 45° lines every 8px), copied from the Photo grid component in Figma. They are black, and CSS colours them through a mask. If the grid changes in Figma, update `GRIDS` and run `build.py`. The Graph paper style is in Figma but not used on any screen yet, so it is not in code.
+`build.py` draws the Blocks grids (Tall, Wide, Small and the four Landscape patterns) from the cell maps in `GRIDS` (40px cells, 1px lines, hatched blocks with 45° lines every 8px), copied from the Photo grid component in Figma. They are black, and CSS colours them through a mask. If the grid changes in Figma, update `GRIDS` and run `build.py`. The Graph paper style is in Figma but not used on any screen yet, so it is not in code.
 
 ## 5. Known gaps (to tidy in Figma)
 

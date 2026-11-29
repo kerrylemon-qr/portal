@@ -11,7 +11,8 @@
     "illustration": {
       "src": "assets/img/kl-portal-sculpture.jpg",
       "alt": "Illustration of PORTAL: a long, low deep-purple stone bench that rises into an arch in the middle, like a gateway. Its surface is covered in small white drawings of wild plants. It sits on pale sandy ground under a soft yellow and green sky.",
-      "placeholder": "Portal_Sculpture.png"
+      "placeholder": "Portal_Sculpture.png",
+      "grid": 1
     },
     "about": "PORTAL is a playful granite bench inspired by the historic boundary of Croydon Common. Its form transforms a line on a map into a place to sit, touch, gather and play. Created with pupils from Ark Oval Primary School, its surface celebrates dandelions, daisies, blackberries and buttercups, with sandblasted drawings designed for making rubbings.",
     "button": "Continue to the Interactive Experience"
@@ -21,7 +22,8 @@
     "illustration": {
       "src": "assets/img/kl-portal-signpost.jpg",
       "alt": "Illustration of a signpost with five painted arms in teal, lilac, light blue, navy and pink, pointing different ways, between pink bushes and white wildflowers.",
-      "placeholder": "Signpost.png"
+      "placeholder": "Signpost.png",
+      "grid": 2
     },
     "intro": "This is an interactive experience to accompany the PORTAL sculpture. Click any of the pathways to learn more about the sculpture, artist, and surrounding nature. This experience allows us to show you all the content and material to enrich your experience of the sculpture and its story."
   },
@@ -87,7 +89,8 @@
               "type": "image",
               "src": null,
               "alt": "",
-              "placeholder": "JennyCamp_profile.png"
+              "placeholder": "JennyCamp_profile.png",
+              "grid": 3
             },
             {
               "type": "text",
@@ -148,7 +151,8 @@
               "src": "assets/img/croydon-enclosure-map-1798.jpg",
               "alt": "Detail of an old printed map. Croydon Common is shaded green between Banson Lane, Blackhorse Lane and Adscomb Lane.",
               "placeholder": "Angela_text1.png",
-              "caption": "Croydon Common covered 280 acres, less than a tenth of the common land in the parish of Croydon before it was enclosed. Detail from a map of London, published by John Fairburn in 1798 (reproduced courtesy of the London Archives)."
+              "caption": "Croydon Common covered 280 acres, less than a tenth of the common land in the parish of Croydon before it was enclosed. Detail from a map of London, published by John Fairburn in 1798 (reproduced courtesy of the London Archives).",
+              "grid": 4
             },
             {
               "type": "text",
@@ -177,7 +181,8 @@
               "src": "assets/img/croydon-enclosure-map-1800.jpg",
               "alt": "Detail of a hand-coloured plan divided into numbered plots, with owners' names such as John Brickwood Esq. and Mrs Mary Lewen. The figure 1464 is near the middle.",
               "placeholder": "Angela_text2.png",
-              "caption": "The Coney Lane Gate would have been just below the figure 1464. Plots 662 & 676 were initially left as common land. Detail of A Plan of the Parish of Croydon in the county of Surrey shewing the allotments in the Common and common fields as divided by an Act of Parliament in the year 1800 (reproduced courtesy of Tony Skrzypczyk)."
+              "caption": "The Coney Lane Gate would have been just below the figure 1464. Plots 662 & 676 were initially left as common land. Detail of A Plan of the Parish of Croydon in the county of Surrey shewing the allotments in the Common and common fields as divided by an Act of Parliament in the year 1800 (reproduced courtesy of Tony Skrzypczyk).",
+              "grid": 2
             },
             {
               "type": "text",
@@ -238,7 +243,8 @@
                   "type": "image",
                   "src": null,
                   "alt": "",
-                  "placeholder": "Dandelion_illustration.png"
+                  "placeholder": "Dandelion_illustration.png",
+                  "grid": 1
                 },
                 {
                   "type": "text",
@@ -287,7 +293,8 @@
                   "type": "image",
                   "src": null,
                   "alt": "",
-                  "placeholder": "Blackberry_illustration.png"
+                  "placeholder": "Blackberry_illustration.png",
+                  "grid": 3
                 },
                 {
                   "type": "text",
@@ -330,7 +337,8 @@
                   "type": "image",
                   "src": null,
                   "alt": "",
-                  "placeholder": "Daisy_illustration.png"
+                  "placeholder": "Daisy_illustration.png",
+                  "grid": 4
                 },
                 {
                   "type": "image",
@@ -406,7 +414,8 @@
                   "type": "image",
                   "src": null,
                   "alt": "",
-                  "placeholder": "Buttercup_illustration.png"
+                  "placeholder": "Buttercup_illustration.png",
+                  "grid": 2
                 },
                 {
                   "type": "text",
@@ -448,7 +457,8 @@
               "type": "image",
               "src": "assets/img/kl-portal-rubbing.jpg",
               "alt": "Illustration of a hand rubbing a red crayon over a sheet of paper laid on a motif of a leafy stem, so the leaf shapes appear on the paper.",
-              "placeholder": "Rubbing.png"
+              "placeholder": "Rubbing.png",
+              "grid": 3
             },
             {
               "type": "heading",
@@ -478,7 +488,8 @@
               "decorative": true,
               "src": "assets/img/kl-portal-rubbing.jpg",
               "placeholder": "Rubbing.png",
-              "alt": ""
+              "alt": "",
+              "grid": 1
             },
             {
               "type": "heading",

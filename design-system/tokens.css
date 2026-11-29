@@ -95,6 +95,7 @@
   --layout-sidebar-width: var(--dimensions-dim-340);
   --size-button-height: var(--dimensions-dim-52);
   --size-logo-height: var(--dimensions-dim-22);
+  --size-logo-height-desktop: var(--dimensions-dim-32);
   --size-portrait-badge: var(--dimensions-dim-92);
   --shape-line-width: var(--dimensions-dim-1);
   --shape-grid-line-width: var(--dimensions-dim-0-5);

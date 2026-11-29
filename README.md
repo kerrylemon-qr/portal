@@ -36,7 +36,7 @@ All styling comes from [`design-system/`](design-system/), the code version of t
 | `list` | `items`, `ordered` | numbered (or bulleted) list, e.g. game steps |
 | `heading` | `text` | small heading inside a page (e.g. "Step 1") |
 | `link` | `label`, `url` | external link (opens in a new tab) |
-| `image` | `src`, `alt`, `caption`, `placeholder` | an image at its own shape (red placeholder until the file arrives). The first image on a page sits on the photo grid |
+| `image` | `src`, `alt`, `caption`, `placeholder`, `grid` | an image at its own shape (red placeholder until the file arrives). The first image on a page sits on the photo grid; `grid` (1–4) picks which grid pattern, so neighbouring pages differ |
 | `photos` | `photos` (up to 4 × `src`, `alt`), `credit` | photo gallery scattered over the photo grid, with a credit (Ark Oval) |
 | `placeholder` | `text` | content still to come (shown in red) |
 | `note` | `text` | small side note |
@@ -68,6 +68,10 @@ Pages have a `title` (the h1) and an optional `subheading`.
 In: sculpture illustration (landing), signpost (main menu), rubbing illustration, B Corp logo, Kerry's logo, the two Croydon Enclosure maps (Angela Vanegas) and four Ark Oval photos (Emma Brown). Alt text drafted by Claude, waiting for approval.
 
 Still red placeholders, labelled with the expected file name (from the QR CONTENT doc): Kerry_profile.png, JennyCamp_profile.png, Dandelion/Blackberry/Daisy/Buttercup_illustration.png, DaisyPickingMotion.gif.
+
+## Publishing
+
+Pushing to `main` publishes the site with GitHub Pages (it takes about a minute). Browsers and GitHub's cache can keep old files for up to 10 minutes, so `index.html` loads the CSS and JS with a version number (`app.js?v=202611292032`). **Bump that number in `index.html` whenever a CSS or JS file changes**, so phones fetch the new files rather than mixing old and new.
 
 ## Run locally
 

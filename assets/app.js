@@ -102,7 +102,7 @@
   }
   function image(b, variant) {
     return '<figure class="image' + (variant ? ' image--' + variant : '') + '">' +
-      (variant === 'framed' ? photoGrid('landscape') : '') + picture(b, 'image__img') +
+      (variant === 'framed' ? photoGrid(b.grid > 1 ? 'landscape-' + b.grid : 'landscape') : '') + picture(b, 'image__img') +
       (b.caption ? '<figcaption class="caption">' + esc(b.caption) + '</figcaption>' : '') + '</figure>';
   }
 
@@ -190,7 +190,7 @@
       '<div class="landing__intro"><p class="eyebrow">' + esc(P.kind) + ' · ' + esc(P.year) + '</p>' +
       '<h1 class="landing__title" tabindex="-1">' + esc(P.title) + '</h1>' +
       '<p class="byline"><span class="byline__lead text-handwriting">a new sculpture by</span> <span class="byline__artist">' + esc(P.artist) + '</span></p></div>' +
-      '<div class="media">' + image(L.illustration) + '</div>' +
+      '<div class="media">' + image(L.illustration, 'framed') + '</div>' +
       '<div class="landing__about"><section class="about" aria-labelledby="about-h"><h2 class="section-heading" id="about-h">' + esc(L.subheading) + '</h2>' +
       '<p class="text-lead">' + esc(L.about) + '</p></section>' + buttonPrimary('#/index', esc(L.button)) + '</div></div>';
   }
@@ -288,7 +288,7 @@
     main.innerHTML = html; main.classList.add(first ? 'first' : dir);
 
     // Top bar: Menu=Hidden on the landing screen and on the main menu itself
-    menuLink.hidden = r.view === 'landing' || r.view === 'index';
+    if (menuLink) menuLink.hidden = r.view === 'landing' || r.view === 'index';
 
     document.title = title + ' · Kerry Lemon';
     // The desktop side index repeats the main menu, so it is hidden on the landing

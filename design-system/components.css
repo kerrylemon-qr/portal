@@ -58,7 +58,7 @@ h1[tabindex="-1"]:focus { outline: none; } /* focus moves here on each screen ch
 
 /* ------------------------------------------------------------------ Side index (desktop) + Side row */
 .side-index { display: none; }
-.side-index__logo img { height: 33px; width: auto; }
+.side-index__logo img { height: var(--size-logo-height-desktop); width: auto; }
 .side-index__title { display: flex; flex-direction: column; gap: var(--spacing-3xs); padding: var(--spacing-2xl) 0 var(--spacing-xl) var(--spacing-md); }
 .side-index__project {
   text-decoration: none;
@@ -221,6 +221,9 @@ ul.list .list-item::before { content: "•"; }
 .photo-grid--wide { --photo-grid-svg: url("grids/blocks-wide.svg"); aspect-ratio: 520 / 640; }
 .photo-grid--small { --photo-grid-svg: url("grids/blocks-small.svg"); aspect-ratio: 380 / 400; }
 .photo-grid--landscape { --photo-grid-svg: url("grids/blocks-landscape.svg"); aspect-ratio: 520 / 360; }
+.photo-grid--landscape-2 { --photo-grid-svg: url("grids/blocks-landscape-2.svg"); aspect-ratio: 520 / 360; }
+.photo-grid--landscape-3 { --photo-grid-svg: url("grids/blocks-landscape-3.svg"); aspect-ratio: 520 / 360; }
+.photo-grid--landscape-4 { --photo-grid-svg: url("grids/blocks-landscape-4.svg"); aspect-ratio: 520 / 360; }
 /* stacking: anything holding a photo grid makes its own layer so z-index -1 stays behind its photos */
 .image, .profile, .photo-gallery { isolation: isolate; }
 
@@ -347,6 +350,7 @@ ul.list .list-item::before { content: "•"; }
   .top-bar { display: none; }
   .no-side .side-index { display: none; }
   .no-side .top-bar { display: grid; }
+  .top-bar__logo img { height: var(--size-logo-height-desktop); } /* Top bar Size=Desktop */
 
   .page { padding: var(--spacing-3xl) var(--layout-page-margin-desktop) 56px; max-width: calc(1000px + 2 * var(--layout-page-margin-desktop)); }
   .page-heading__title {

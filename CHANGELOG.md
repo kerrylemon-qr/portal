@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-29 — Landing grid, bigger desktop logo, safer updates
+
+- The PORTAL illustration on the landing screen sits on the teal grid with a teal outline, like the other images.
+- Four grid patterns for lone images (Photo grid, Size=Landscape, Pattern=1–4 in Figma), each page picks one (`grid` in `portal.json`) so neighbouring pages don't repeat the same grid.
+- Kerry's logo is 32px tall on desktop (new token `size/logo-height-desktop`; Top bar has a Size=Desktop variant in Figma). Phones stay at 22px.
+- `index.html` loads the CSS and JS with a version number, so phones never mix old cached files with new ones after an update (see README, Publishing).
+
 ## 2026-11-29 — Built on the Kerry Lemon QR design system
 
 - New `design-system/` folder: the code version of the Figma library, shared by every Kerry Lemon QR. Tokens (`tokens.json` → `tokens.css`) use the same names as the Figma variables' code syntax; components use the Figma component names. Documented in `design-system/README.md`.

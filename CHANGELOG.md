@@ -3,6 +3,7 @@
 ## 2026-11-29 — No duplicate menu on desktop
 
 - The desktop side index is hidden on the landing screen and the main menu, so the pathway list never shows twice. Those screens show the top bar (Kerry's logo · Menu) instead; content pages keep the side index.
+- The top-bar Menu link is hidden on the landing screen and the main menu (on the menu it pointed to itself). The logo stays centred.
 
 ## 2026-11-29 — Change Log: Stage column removed
 

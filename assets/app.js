@@ -248,7 +248,8 @@
     main.classList.remove('fwd', 'bwd', 'first'); void main.offsetWidth;
     main.innerHTML = html; main.classList.add(first ? 'first' : dir);
 
-    if (r.view === 'index') indexLink.setAttribute('aria-current', 'page'); else indexLink.removeAttribute('aria-current');
+    // The top-bar Menu link is hidden on the landing screen and on the main menu itself
+    indexLink.classList.toggle('is-hidden', r.view === 'landing' || r.view === 'index');
 
     document.title = title + ' · Kerry Lemon';
     // The desktop side index repeats the main menu, so it is hidden on the landing

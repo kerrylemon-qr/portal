@@ -7,73 +7,189 @@
     "homeUrl": "https://www.kerrylemon.co.uk/"
   },
   "landing": {
+    "subheading": "About the sculpture",
     "illustration": {
       "src": null,
       "alt": "",
-      "caption": "Illustration of PORTAL by Sabrina",
-      "placeholder": "Illustration of PORTAL by Sabrina, to be added after final design sign-off"
+      "placeholder": "Portal_Sculpture.png"
     },
     "about": "PORTAL is a playful granite bench inspired by the historic boundary of Croydon Common. Its form transforms a line on a map into a place to sit, touch, gather and play. Created with pupils from Ark Oval Primary School, its surface celebrates dandelions, daisies, blackberries and buttercups, with sandblasted drawings designed for making rubbings.",
+    "button": "Continue to the Interactive Experience"
+  },
+  "menu": {
+    "title": "Main menu",
+    "illustration": {
+      "src": null,
+      "alt": "",
+      "placeholder": "Signpost.png"
+    },
     "intro": "This is an interactive experience to accompany the PORTAL sculpture. Click any of the pathways to learn more about the sculpture, artist, and surrounding nature. This experience allows us to show you all the content and material to enrich your experience of the sculpture and its story."
   },
   "pathways": [
     {
       "slug": "about-kerry",
-      "title": "About Kerry",
+      "title": "About Kerry Lemon",
       "colour": "teal",
       "pages": [
         {
-          "slug": "about-kerry",
-          "title": "About Kerry",
+          "slug": "kerry-lemon",
+          "title": "Kerry Lemon",
+          "subheading": "Artist as a Researcher",
           "blocks": [
-            {
-              "type": "text",
-              "text": "Hello, I’m Kerry - an artist making sculptures inspired by nature. I’ve created over 100 public artworks across the UK, rooted in local plants, animals and landscapes. Through careful research and sculptural storytelling, I invite people to notice the quiet magic of the natural world and consider how we care for it."
-            },
-            {
-              "type": "link",
-              "label": "Explore more of my work on my website",
-              "url": "https://www.kerrylemon.co.uk/"
-            }
+            { "type": "image", "src": null, "alt": "", "placeholder": "Kerry_profile.png" },
+            { "type": "image", "src": null, "alt": "", "placeholder": "BCorp.png" },
+            { "type": "text", "text": "Hello, I’m Kerry - an artist making sculptures inspired by nature. I’ve created over 100 public artworks across the UK, rooted in local plants, animals and landscapes. Through careful research and sculptural storytelling, I invite people to notice the quiet magic of the natural world and consider how we care for it." },
+            { "type": "link", "label": "Explore more of my work on my website", "url": "https://www.kerrylemon.co.uk/" }
+          ]
+        },
+        {
+          "slug": "public-art",
+          "title": "Public Art",
+          "subheading": "What is Public Art?",
+          "blocks": [
+            { "type": "text", "text": "Public art appears in shared spaces like parks, town centres or pavements, where everyone can enjoy it for free. It might be a sculpture, mural, digital work or temporary installation, often reflecting local history, people or ecology. In the UK, it's usually commissioned by councils, developers or arts organisations to help connect communities and enrich public spaces." }
           ]
         }
       ]
     },
     {
-      "slug": "ark-oval",
-      "title": "Ark Oval",
+      "slug": "associate-artist",
+      "title": "About the Associate Artist",
       "colour": "lilac",
+      "pages": [
+        {
+          "slug": "jenny-camp",
+          "title": "Jenny Camp",
+          "subheading": "Associate Artist",
+          "blocks": [
+            { "type": "image", "src": null, "alt": "", "placeholder": "JennyCamp_profile.png" },
+            { "type": "text", "text": "Jenny Camp is an artist based at the CONDITIONS studio programme in Croydon. In this paid role, she supported the project’s design and fabrication and helped translate the process into a creative workshop at Ark Oval Primary School. Her involvement celebrates local creative labour and creates a practical skills legacy for Croydon." },
+            { "type": "link", "label": "Find out more about Jenny", "url": "https://jennycamp.co.uk/" }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sculpture-research",
+      "title": "Sculpture Research",
+      "colour": "sky",
       "pages": [
         {
           "slug": "ark-oval",
           "title": "Ark Oval Primary School",
+          "subheading": "Sculpture Research",
           "blocks": [
-            {
-              "type": "image",
-              "src": null,
-              "alt": "",
-              "placeholder": "Photos from the Ark Oval workshop"
-            },
-            {
-              "type": "text",
-              "text": "In February 2026, artist Kerry Lemon spent time with Year 4 pupils at Ark Oval Primary School, exploring the ecological importance of dandelions and creating hand-drawn dandelion lanterns. Kerry shared her ideas for the artwork and invited the pupils to choose plants to be drawn and permanently sandblasted onto the bench. Their contribution is acknowledged within the surface design: “Plants chosen with Year 4 pupils at Ark Oval Primary School, 2026.” The pupils chose a range of 'playable' plants associated with childhood which now adorn the bench; dandelion, daisy, blackberry and buttercup for visitors to make rubbings."
-            }
+            { "type": "image", "src": null, "alt": "", "placeholder": "Schoolkids1.png" },
+            { "type": "image", "src": null, "alt": "", "placeholder": "Schoolkids2.png" },
+            { "type": "text", "text": "In February 2026, artist Kerry Lemon spent time with Year 4 pupils at Ark Oval Primary School, exploring the ecological importance of dandelions and creating hand-drawn dandelion lanterns. Kerry shared her ideas for the artwork and invited the pupils to choose plants to be drawn and permanently sandblasted onto the bench. Their contribution is acknowledged within the surface design: “Plants chosen with Year 4 pupils at Ark Oval Primary School, 2026.” The pupils chose a range of 'playable' plants associated with childhood which now adorn the bench; dandelion, daisy, blackberry and buttercup for visitors to make rubbings." }
+          ]
+        },
+        {
+          "slug": "croydon-common-1",
+          "title": "Croydon Common",
+          "subheading": "Sculpture Research",
+          "blocks": [
+            { "type": "image", "src": null, "alt": "", "placeholder": "Angela_text1.png", "caption": "Croydon Common covered 280 acres, less than a tenth of the common land in the parish of Croydon before it was enclosed. Detail from a map of London, published by John Fairburn in 1798 (reproduced courtesy of the London Archives)." },
+            { "type": "text", "text": "The Portal artwork sits almost exactly on the site of the Coney Lane Gate to Croydon Common." },
+            { "type": "text", "text": "In Saxon times, the land between settlements belonged to no one. After the Norman invasion, such land was allotted to the Lords of the Manors. However, their tenants held common rights with them to feed their animal, catch fish, gather medicinal plants, dig turf & gravel and cut wood on such common land." },
+            { "type": "text", "text": "There were several gravel tracks across Croydon Common that were gated to prevent livestock from straying onto the highway. The Coney Lane Gate spanned what is now Cherry Orchard Road, near its junction with another track (which later became Cross Road). Some 60 yards south around the bend, there was a pound to contain animals who had succeeded in getting out." },
+            { "type": "note", "text": "Text written by Angela Vanegas, East Croydon Community Organisation." }
+          ]
+        },
+        {
+          "slug": "croydon-common-2",
+          "title": "The enclosure of Croydon Common",
+          "subheading": "Sculpture Research",
+          "blocks": [
+            { "type": "image", "src": null, "alt": "", "placeholder": "Angela_text2.png", "caption": "The Coney Lane Gate would have been just below the figure 1464. Plots 662 & 676 were initially left as common land. Detail of A Plan of the Parish of Croydon in the county of Surrey shewing the allotments in the Common and common fields as divided by an Act of Parliament in the year 1800 (reproduced courtesy of Tony Skrzypczyk)." },
+            { "type": "text", "text": "Since 1245, the Lords of the Manor had been able to enclose some common land as long as all local parties with an interest in it came to an agreement. In 1773, this process was replaced by a formal system governed by acts of Parliament, with the professed aim of making the land more productive. Three years later, some of the largest landowners in Croydon petitioned Parliament to divide and enclose all common land in the parish and an act enabling them to do so was passed in 1797. A map was drawn up by 1800 and the following years plots of land were allotted to their new owners. These appear to have been mostly the existing landowners of the parish." },
+            { "type": "text", "text": "The new owners had to fence and ditch the land awarded to them within three months. The turnpike roads and public carriage ways that ran through the Common were staked. They had to be maintained by the owners and occupiers of land within the parish. However, the plants along these roads belonged to the owners of the land alongside them, and no one was allowed to graze animals on the footways & highways." },
+            { "type": "text", "text": "The poor of Croydon had protested at the loss of their common rights and the 1797 act allowed for 237 acres to remain unenclosed across the whole parish of Croydon. However, these plots were in 28 different places and many were very small. In 1806, the trustees appointed to administer these unenclosed spaces decided it would be better to sell them to pay for a new town hall, butter market and a larger cemetery. The poor now had to buy many of the products they had formerly sourced from the Common, often from the very people who had disenfranchised them." },
+            { "type": "link", "label": "More information", "url": "https://eastcroydon.org.uk/the-croydon-enclosure-1787-1801-as-it-affected-east-croydon/" },
+            { "type": "note", "text": "Text written by Angela Vanegas, East Croydon Community Organisation." }
           ]
         }
       ]
     },
     {
       "slug": "playful-plants",
-      "title": "Playful plants",
-      "colour": "sky",
-      "pages": [
+      "title": "Playful Plants",
+      "colour": "navy",
+      "type": "picker",
+      "intro": {
+        "title": "Playful Plants",
+        "subheading": "Ways to Interact with the Plants Around You",
+        "blocks": [
+          { "type": "text", "text": "These are some games you can play with some of the most beautiful local plants around your feet!" }
+        ]
+      },
+      "items": [
         {
-          "slug": "playful-plants",
-          "title": "Playful plants",
-          "blocks": [
+          "slug": "dandelion",
+          "title": "Dandelion",
+          "image": { "src": null, "alt": "", "placeholder": "Dandelion_illustration.png" },
+          "pages": [
             {
-              "type": "placeholder",
-              "text": "Content to come: a short text explaining how each plant (dandelion, daisy, blackberry and buttercup) can be played with. Being designed by Tori and Harry."
+              "slug": "dandelion-game",
+              "title": "Dandelion Game",
+              "subheading": "Blow Out the Candles",
+              "blocks": [
+                { "type": "image", "src": null, "alt": "", "placeholder": "Dandelion_illustration.png" },
+                { "type": "text", "text": "Here is how you play the dandelion game:" },
+                { "type": "placeholder", "text": "Dandelion game instructions." }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "blackberry",
+          "title": "Blackberry",
+          "image": { "src": null, "alt": "", "placeholder": "Blackberry_illustration.png" },
+          "pages": [
+            {
+              "slug": "blackberry-game",
+              "title": "Blackberry Game",
+              "subheading": "Squishy Blackberry",
+              "blocks": [
+                { "type": "image", "src": null, "alt": "", "placeholder": "Blackberry_illustration.png" },
+                { "type": "text", "text": "Here is how you play the blackberry game:" },
+                { "type": "placeholder", "text": "Blackberry game instructions." }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "daisy",
+          "title": "Daisy",
+          "image": { "src": null, "alt": "", "placeholder": "Daisy_illustration.png" },
+          "pages": [
+            {
+              "slug": "daisy-game",
+              "title": "Daisy Game",
+              "subheading": "Picking the Daisy",
+              "blocks": [
+                { "type": "image", "src": null, "alt": "", "placeholder": "Daisy_illustration.png" },
+                { "type": "image", "src": null, "alt": "", "placeholder": "DaisyPickingMotion.gif" },
+                { "type": "text", "text": "Here is how you play the daisy game:" },
+                { "type": "placeholder", "text": "Daisy game instructions." }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "buttercup",
+          "title": "Buttercup",
+          "image": { "src": null, "alt": "", "placeholder": "Buttercup_illustration.png" },
+          "pages": [
+            {
+              "slug": "buttercup-game",
+              "title": "Buttercup Game",
+              "subheading": "Do you like Butter?",
+              "blocks": [
+                { "type": "image", "src": null, "alt": "", "placeholder": "Buttercup_illustration.png" },
+                { "type": "text", "text": "Here is how you play the buttercup game:" },
+                { "type": "placeholder", "text": "Buttercup game instructions." }
+              ]
             }
           ]
         }
@@ -81,56 +197,53 @@
     },
     {
       "slug": "rubbing",
-      "title": "How to do a rubbing",
-      "colour": "navy",
-      "pages": [
-        {
-          "slug": "rubbing",
-          "title": "How to do a rubbing",
-          "blocks": [
-            {
-              "type": "placeholder",
-              "text": "Content to come: the existing “How to do a rubbing” resource."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "croydon-common",
-      "title": "Croydon Common",
+      "title": "How to do a Rubbing",
       "colour": "pink",
       "pages": [
         {
-          "slug": "croydon-common",
-          "title": "Croydon Common",
+          "slug": "what-is-a-rubbing",
+          "title": "How to do a Rubbing",
+          "subheading": "This activity is a fun, interactive way to get closer to the sculpture and produce a beautiful drawing at the end. It is a chance to get to know the patterns and shapes of the plants drawn on the bench.",
           "blocks": [
-            {
-              "type": "text",
-              "text": "This new artwork stands near one of the former gates to Croydon Common. Its portal-like opening reflects the historic boundary and the historic line is reflected in the sandblasted detail. The Common covered around 280 acres of shared land, where local people could graze animals, collect firewood and gather natural materials. In 1801, it was divided into private plots, removing rights and access that many people had relied on for generations."
-            },
-            {
-              "type": "link",
-              "label": "You can find out more here",
-              "url": "https://eastcroydon.org.uk/the-croydon-enclosure-1787-1801-as-it-affected-east-croydon/"
-            }
+            { "type": "image", "src": null, "alt": "", "placeholder": "Rubbing.png" },
+            { "type": "heading", "text": "What is a rubbing?" },
+            { "type": "text", "text": "A rubbing is a simple, tactile way to capture the texture of a surface by placing a sheet of paper over it and gently rubbing with a crayon, pencil or graphite block. It reveals the raised or engraved lines beneath – almost like a drawing made by touch." },
+            { "type": "heading", "text": "What you'll need" },
+            { "type": "text", "text": "To make a rubbing from PORTAL, you'll just need a sheet of paper and something soft but firm to rub with - I like oil pastels or wax crayons but any pencil will also do." }
+          ]
+        },
+        {
+          "slug": "steps",
+          "title": "How to do a Rubbing",
+          "subheading": "Ready to reveal some of nature's beauty? Follow these easy steps and become a rubbing expert in no time!",
+          "blocks": [
+            { "type": "image", "src": null, "alt": "", "placeholder": "Rubbing.png" },
+            { "type": "heading", "text": "Step 1: Find the Plants" },
+            { "type": "text", "text": "Look closely at the bench. Can you spot the dandelions, daisies, blackberries and buttercups sandblasted into the stone? These are the plants chosen by pupils at Ark Oval Primary School. That's your special rubbing zone!" },
+            { "type": "heading", "text": "Step 2: Get Your Paper Ready" },
+            { "type": "text", "text": "Take your thin piece of paper and gently place it flat over one of the plant drawings on the sandblasted stone." },
+            { "type": "heading", "text": "Step 3: Grab a Crayon or Pencil" },
+            { "type": "text", "text": "Use a crayon (with the wrapper off!) or a pencil. Hold it sideways so you're rubbing with the flat edge, not the tip." },
+            { "type": "heading", "text": "Step 4: Start Rubbing!" },
+            { "type": "text", "text": "Gently rub over the paper in even strokes. Watch as the plant's shape gradually emerges, petal by petal and leaf by leaf, like a hidden treasure revealing itself." },
+            { "type": "heading", "text": "Step 5: Admire Your Artwork" },
+            { "type": "text", "text": "Ta-da! You've created a beautiful plant rubbing. Each one will have its own unique details and texture, just like the plants themselves!" },
+            { "type": "heading", "text": "Bonus Tip" },
+            { "type": "text", "text": "Try using different coloured crayons for an extra splash of nature-inspired creativity, or layer your rubbings of all four plants for a cool collage." }
           ]
         }
       ]
     },
     {
       "slug": "drawing-to-stone",
-      "title": "From drawing to stone",
+      "title": "From Drawing to Stone",
       "colour": "teal",
       "pages": [
         {
           "slug": "drawing-to-stone",
-          "title": "From drawing to stone",
+          "title": "From Drawing to Stone",
           "blocks": [
-            {
-              "type": "placeholder",
-              "text": "Content to come (January 2027): the school pack from the second visit to Ark Oval Primary, including photos and a short fabrication film."
-            }
+            { "type": "placeholder", "text": "Content to be delivered by January 2027: the school pack from the second visit to Ark Oval Primary." }
           ]
         }
       ]
@@ -144,116 +257,40 @@
           "slug": "made-with-croydon",
           "title": "Made with Croydon",
           "blocks": [
-            {
-              "type": "text",
-              "text": "PORTAL was developed with and for the local community through an extensive process of research, consultation and creative collaboration. I am deeply grateful to Ark Oval Primary School, the local Community Design Panel, TURF Studios, Conditions Studio and Croydon Local Associate Artist Jenny Camp for their ideas and contributions. The artwork was also informed by research through the Museum of Croydon and Croydon Archives; dialogue with a local historian and community voices connected to ECCO; and consultation with the Croydon Natural History and Scientific Society and ACCS on local flora. Croydon Council’s Community and Conservation Team Leader, Interim Parks Development Manager and Greenspace Information for Greater London provided further guidance on local ecology and species records. The chart below shows how local knowledge influenced each stage of the design process. I am indebted to everyone who generously shared their time, experience and advice in the making of this collaborative artwork."
-            }
+            { "type": "text", "text": "PORTAL was developed with and for the local community through an extensive process of research, consultation and creative collaboration. I am deeply grateful to the clever students and wonderful staff at Ark Oval Primary School (especially Hayley Cole). Local Associate Artist Jenny Camp for her outstanding ideas and contributions. My brilliant Community Design Panel including; Peter Temple from Croydon Vision, Charli Patel from ECCO and Jayne Jeffrey from Southern Housing. Thanks also to TURF Studios, Conditions Studio, The Museum of Croydon and Croydon Archives and Angela Vanegas from East Croydon Community Organisation who shared expert knowledge on the Commons. The site's ecology was unlocked through consultation with the Croydon Natural History and Scientific Society and ACCS. Croydon Council’s Community and Conservation Team Leader, Interim Parks Development Manager and Greenspace Information for Greater London provided further guidance on local ecology and species records. The chart below shows how local knowledge influenced each stage of the design process. I am indebted to everyone who generously shared their time, experience and advice in the making of this collaborative artwork." }
           ]
         },
         {
-          "slug": "you-said-i-changed",
-          "title": "You said, I changed",
+          "slug": "change-log",
+          "title": "Change Log",
+          "subheading": "This is a table of all the changes made throughout the project after consultation with the local community. You said / I changed.",
           "blocks": [
-            {
-              "type": "note",
-              "text": "This design log will be fully updated by January 2027."
-            },
             {
               "type": "table",
-              "columns": [
-                "Stage",
-                "Community feedback",
-                "Project change"
-              ],
+              "caption": "Change log: how community feedback changed the design, stage by stage",
+              "columns": ["Stage", "Community feedback", "Project change"],
               "rows": [
-                [
-                  "Stage 1",
-                  "Children selected plants connected to everyday childhood play",
-                  "Artwork now includes blackberries, daisies, dandelions and buttercups"
-                ],
-                [
-                  "Stage 1",
-                  "Local history feedback identified Croydon Common and boundaries",
-                  "The sculpture form clearly references the former boundary/gate"
-                ],
-                [
-                  "Stage 2",
-                  "A visually impaired participant welcomed the tactile qualities",
-                  "Tactile sandblasted surfaces and rubbable motifs will be expanded over sides of artwork not just top surface"
-                ],
-                [
-                  "Stage 2",
-                  "Concerns around scale and legibility of the sandblasted imagery",
-                  "Motifs will be tested at full scale before final artworking"
-                ],
-                [
-                  "Stage 3",
-                  "Mentee Jenny suggested “Could sandblasting include diagram of boundary line taken from maps? (Angela to advise)”",
-                  "Design updated to include boundary/ gateway to Croydon Common"
-                ]
-              ],
-              "caption": "You said, I changed: how community feedback changed the design, stage by stage"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "associate-artist",
-      "title": "Associate artist",
-      "colour": "sky",
-      "pages": [
-        {
-          "slug": "associate-artist",
-          "title": "Associate artist: Jenny Camp",
-          "blocks": [
-            {
-              "type": "image",
-              "src": null,
-              "alt": "",
-              "placeholder": "Photo of Jenny Camp"
-            },
-            {
-              "type": "text",
-              "text": "Jenny Camp is an artist based at the CONDITIONS studio programme in Croydon. In this paid role, she supported the project’s design and fabrication and helped translate the process into a creative workshop at Ark Oval Primary School. Her involvement celebrates local creative labour and creates a practical skills legacy for Croydon."
-            },
-            {
-              "type": "link",
-              "label": "Find out more about Jenny",
-              "url": "https://jennycamp.co.uk/"
+                ["Stage 1", "Children selected plants connected to everyday childhood play", "Artwork now includes blackberries, daisies, dandelions and buttercups"],
+                ["Stage 1", "Local history feedback identified Croydon Common and boundaries", "The sculpture form clearly references the former boundary/gate"],
+                ["Stage 2", "A visually impaired participant welcomed the tactile qualities", "Tactile sandblasted surfaces and rubbable motifs will be expanded over sides of artwork not just top surface"],
+                ["Stage 2", "Concerns around scale and legibility of the sandblasted imagery", "Motifs will be tested at full scale before final artworking"],
+                ["Stage 3", "Mentee Jenny suggested “Could sandblasting include diagram of boundary line taken from maps? (Angela to advise)”", "Design updated to include boundary/ gateway to Croydon Common"],
+                ["Stage 3", "Community panel - Peter suggested reconsidering orientation so the text about the school faces the school entrance", "Bench installed so the text about the school faces the school entrance"]
+              ]
             }
           ]
         }
       ]
     }
   ],
+  "creditsIntro": "Thank you to everyone involved in this project. Every contribution is meaningful and are what make this work special.",
   "credits": [
-    {
-      "role": "Client",
-      "name": "Formation Design & Build"
-    },
-    {
-      "role": "Croydon local associate artist",
-      "name": "Jenny Camp",
-      "url": "https://jennycamp.co.uk/"
-    },
-    {
-      "role": "QR team",
-      "name": "Tori Simpson and Harry Hosker"
-    },
-    {
-      "role": "Fabricators",
-      "name": "Scribble Stone Inspire",
-      "url": "https://scribblestoneinspire.com/"
-    },
-    {
-      "role": "Additional thanks to",
-      "name": "Ark Oval Primary School, Local Community Design Panel, TURF Studios, Conditions Studio, Museum of Croydon, Croydon Archives, Local historian, Community voices connected to ECCO, Croydon Natural History and Scientific Society, Southern Housing, ACCS, Croydon Council Community and Conservation Team Leader, Croydon Council Interim Parks Development Manager, Greenspace Information for Greater London"
-    },
-    {
-      "role": "Photography credit",
-      "name": "Emma Brown",
-      "url": "https://www.emmabrownphotography.com/"
-    }
+    { "role": "Client", "name": "Formation Design & Build" },
+    { "role": "Croydon local associate artist", "name": "Jenny Camp", "url": "https://jennycamp.co.uk/" },
+    { "role": "QR team", "name": "Tori Simpson and Harry Hosker" },
+    { "role": "Local Community Design Panel", "name": "Peter Temple from Croydon Vision, Charli Patel from ECCO and Jayne Jeffrey from Southern Housing" },
+    { "role": "Fabricators", "name": "Scribble Stone Inspire", "url": "https://scribblestoneinspire.com/" },
+    { "role": "Additional thanks to", "name": "Ark Oval Primary School, Angela Vanegas from East Croydon Community Organisation (ECCO), TURF Studios, Conditions Studio, Museum of Croydon, Croydon Archives, Local historian, Croydon Natural History and Scientific Society, Southern Housing, ACCS, Croydon Council Community and Conservation Team Leader, Croydon Council Interim Parks Development Manager, Greenspace Information for Greater London" },
+    { "role": "Photography credit", "name": "Emma Brown", "url": "https://www.emmabrownphotography.com/" }
   ]
 }

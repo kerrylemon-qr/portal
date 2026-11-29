@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-29 — Content from the QR CONTENT doc + new navigation (Notion ticket 6, "Integrate content we already have")
+
+- **Navigation:** every pathway is now a straight click-through path. Each page ends with Next · Back · Home (main menu). Page tabs and "More to explore" removed.
+- **Playful Plants** is a picker: an intro page with the four plant illustrations as buttons (name underneath), each leading to that plant's page(s), which end with "Pick another plant".
+- **Main menu** (was "Your index") now has the intro text and a Signpost illustration slot. The top-bar link reads "Menu". The landing button reads "Continue to the Interactive Experience".
+- "Pick up where you left off" restyled to match the other buttons (square, black outline, no colour bar).
+- **Content** from the QR CONTENT doc: About Kerry Lemon (+ new Public Art page), About the Associate Artist, Sculpture Research (Ark Oval + Angela Vanegas's Croydon Common text over two pages, with map captions), Playful Plants, How to do a Rubbing (adapted from the BLUEY/WOAD text for PORTAL's plants; emoji removed because screen readers read them out), From Drawing to Stone (placeholder, Jan 2027), Made with Croydon (updated text) + Change Log (new Stage 3 row), Credits (Community Design Panel and Angela added).
+- Pages now have a subheading. New `heading` block. "Croyden" spelt "Croydon" throughout.
+- **Placeholders are red**, labelled with the expected file name. Plant game instructions are placeholders.
+- Checked with axe-core (WCAG 2.2 AA plus best practice): 0 issues on all screens at phone and desktop size.
+
 ## 2026-10-24 — Screen reader accessibility (Notion ticket 4, "Make screenreader accessible")
 
 - Images now have proper `src` / `alt` / `caption` / `placeholder` fields in `portal.json`. Real images need alt text (a console warning shows if it's missing); placeholders are announced as "Image coming soon: …".

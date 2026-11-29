@@ -251,6 +251,9 @@
     if (r.view === 'index') indexLink.setAttribute('aria-current', 'page'); else indexLink.removeAttribute('aria-current');
 
     document.title = title + ' · Kerry Lemon';
+    // The desktop side index repeats the main menu, so it is hidden on the landing
+    // screen and the main menu itself (the top bar with Kerry's logo shows instead).
+    document.body.classList.toggle('no-side', r.view === 'landing' || r.view === 'index');
     renderSide(r.p ? r.p.slug : null);
     window.scrollTo(0, 0);
 

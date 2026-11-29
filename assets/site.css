@@ -188,6 +188,11 @@ th { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: u
   .side a.row:hover { background: var(--soft); }
   .side .foot { display: block; margin: 24px 12px 0; font-size: 12px; color: var(--grey); }
   .topbar { display: none; }
+  /* landing + main menu: no side index (it would repeat the menu); show the top bar instead */
+  .no-side .side { display: none; }
+  .no-side .topbar { display: grid; padding: 20px 48px 14px; }
+  .no-side .topbar .kerry img { height: 30px; }
+  .no-side main { margin: 0 auto; }
   main { padding: 28px 80px 80px; max-width: 980px; }
   .page-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
   .page-grid .media { order: 2; }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-29 — No duplicate menu on desktop
+
+- The desktop side index is hidden on the landing screen and the main menu, so the pathway list never shows twice. Those screens show the top bar (Kerry's logo · Menu) instead; content pages keep the side index.
+
 ## 2026-11-29 — Change Log: Stage column removed
 
 - The Change Log table now has two columns, Community feedback and Project change, matching the QR CONTENT doc.

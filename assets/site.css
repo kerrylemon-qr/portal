@@ -152,7 +152,7 @@ h1[tabindex="-1"]:focus { outline: none; } /* focus is moved here for screen rea
 
 /* table */
 .tablewrap { overflow-x: auto; margin: 0 0 20px; }
-table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 520px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 420px; }
 th, td { text-align: left; vertical-align: top; border-top: 1px solid var(--line); padding: 12px 12px 12px 0; }
 th { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); border-top: 1px solid var(--ink); }
 
@@ -163,8 +163,6 @@ th { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: u
   tr { border-top: 1px solid var(--ink); padding: 12px 0 8px; }
   td { border: 0; padding: 4px 0; }
   td::before { content: attr(data-label); display: block; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); margin-bottom: 2px; }
-  td:first-child { font-weight: 600; }
-  td:first-child::before { display: none; }
 }
 
 /* credits */

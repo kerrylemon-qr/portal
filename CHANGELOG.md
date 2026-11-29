@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-29 — Change Log: Stage column removed
+
+- The Change Log table now has two columns, Community feedback and Project change, matching the QR CONTENT doc.
+
 ## 2026-11-29 — Synced with the updated QR CONTENT doc
 
 - From Drawing to Stone is hidden for now (`"hidden": true` in `portal.json`); it comes back when the content arrives.

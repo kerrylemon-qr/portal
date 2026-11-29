@@ -508,40 +508,33 @@
           "blocks": [
             {
               "type": "table",
-              "caption": "Change log: how community feedback changed the design, stage by stage",
+              "caption": "Change log: how community feedback changed the design",
               "columns": [
-                "Stage",
                 "Community feedback",
                 "Project change"
               ],
               "rows": [
                 [
-                  "Stage 1",
                   "Children selected plants connected to everyday childhood play",
                   "Artwork now includes blackberries, daisies, dandelions and buttercups"
                 ],
                 [
-                  "Stage 1",
                   "Local history feedback identified Croydon Common and boundaries",
                   "The sculpture form clearly references the former boundary/gate"
                 ],
                 [
-                  "Stage 2",
                   "A visually impaired participant welcomed the tactile qualities",
                   "Tactile sandblasted surfaces and rubbable motifs will be expanded over sides of artwork not just top surface"
                 ],
                 [
-                  "Stage 2",
                   "Concerns around scale and legibility of the sandblasted imagery",
                   "Motifs will be tested at full scale before final artworking"
                 ],
                 [
-                  "Stage 3",
                   "Mentee Jenny suggested “Could sandblasting include diagram of boundary line taken from maps? (Angela to advise)”",
                   "Design updated to include boundary/ gateway to Croydon Common"
                 ],
                 [
-                  "Stage 3",
                   "Community panel - Peter suggested reconsidering orientation so the text about the school faces the school entrance",
                   "Bench installed so the text about the school faces the school entrance"
                 ]

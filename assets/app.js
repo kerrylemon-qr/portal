@@ -265,6 +265,9 @@
 
   fetch('content/portal.json', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
-    .then(function (d) { DATA = d; window.addEventListener('hashchange', route); route(); })
+    .then(function (d) {
+      // pathways marked "hidden": true are left out everywhere until their content is ready
+      d.pathways = d.pathways.filter(function (p) { return !p.hidden; });
+      DATA = d; window.addEventListener('hashchange', route); route(); })
     .catch(function () { main.innerHTML = '<p role="alert">Sorry, the content could not be loaded. Please check your connection and try again.</p>'; });
 })();

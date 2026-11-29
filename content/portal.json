@@ -483,7 +483,8 @@
             }
           ]
         }
-      ]
+      ],
+      "hidden": true
     },
     {
       "slug": "made-with-croydon",

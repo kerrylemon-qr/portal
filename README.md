@@ -11,6 +11,7 @@ This is a **review prototype**. It uses visual Direction A ("Gallery Label") fro
 - Routes use the URL hash: `#/` (landing), `#/index` (main menu), `#/p/<pathway>/<page>`, `#/credits`. A picker pathway (Playful Plants) uses `#/p/<pathway>` for its picker page and `#/p/<pathway>/<item>/<page>` for each item's pages.
 - **Navigation:** each pathway is a straight click-through path. Every page ends with **Next** (if there is a next page), **Back** (previous page; from the first page, the main menu) and **Home** (the main menu). Pages inside a picker item also get **Pick another plant**. No tabs, no "More to explore".
 - **Picker pathways** (`"type": "picker"`): an `intro` page, then `items`, each with an `image` (shown as a button with the item's name under it) and its own `pages`.
+- A pathway with `"hidden": true` is left out of the menu and can't be opened (From Drawing to Stone is hidden until its content arrives). Remove the flag to show it.
 - Pathways can be visited in any order. Seen pages and pathways get a tick. This is stored only in the visitor's browser (localStorage); there are no accounts and no tracking.
 - Layout is responsive. On desktop (≥960px) the pathway index stays visible on the left.
 - Kerry's logo is `assets/img/kerry-lemon-logo.png` (transparent PNG made from `WEB logo.jpg`). Handwritten accent words use the Tori font, supplied as SVG outlines in `assets/tori/`. The font file itself is not included.

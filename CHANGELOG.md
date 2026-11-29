@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-29 — Hover highlight on the main menu
+
+- Main menu rows get a soft highlight on hover with a mouse (Menu row State=Hover in Figma).
+
 ## 2026-11-29 — Landing grid, bigger desktop logo, safer updates
 
 - The PORTAL illustration on the landing screen sits on the teal grid with a teal outline, like the other images.

@@ -171,7 +171,12 @@ ul.list .list-item::before { content: "•"; }
   display: flex; align-items: baseline; gap: var(--spacing-md); padding: var(--spacing-lg) 0; text-decoration: none;
   border-top: var(--shape-line-width) solid var(--colour-border-rule);
 }
+.menu-row { position: relative; isolation: isolate; }
 .menu-row:active { background: var(--colour-surface-soft); }
+/* State=Hover (mouse): soft highlight running spacing/md past each side, text stays lined up */
+@media (hover: hover) {
+  .menu-row:hover::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(var(--spacing-md) * -1); background: var(--colour-surface-soft); }
+}
 .menu-row__name {
   flex: 1;
   font: var(--text-label-row-weight) var(--text-label-row-size) / var(--text-label-row-line-height) var(--text-label-row-family);

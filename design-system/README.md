@@ -78,7 +78,7 @@ Class names match the Figma component names (kebab-case, with `__part` for the l
 | Button/Primary | `.button-primary` + `.button__content` | One per screen: Next, Pick another plant, Continue. |
 | Button/Secondary (None / Back / Home) | `.button-secondary` | Outline, 52px high. |
 | Page nav (Standard / Last page / Plant) | `.page-nav`, `__back-home` | Ends every content page. |
-| Menu row (Default / Seen) | `.menu-row`, `__name`, `__status` | Main menu. |
+| Menu row (Default / Seen / Hover) | `.menu-row`, `__name`, `__status` | Main menu. Hover (mouse only): soft highlight running 12px past each side. |
 | Resume card | `.resume-card` | "Pick up where you left off". |
 | Text link | `.text-link` | External links; "(opens in a new tab)" is read out. |
 | Note | `.note` | Small side note with a rule on the left. |

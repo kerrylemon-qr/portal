@@ -124,6 +124,7 @@ h1[tabindex="-1"]:focus { outline: none; } /* focus is moved here for screen rea
 .pagenav .btn { margin-top: 0; }
 .navrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .btn2 { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 12px 16px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; background: #fff; transition: background .15s; }
+.btn2 .homeicon { width: 16px; height: 16px; flex: none; }
 .btn2:hover { background: var(--soft); }
 .btn2.wide { width: 100%; margin: 0 0 10px; }
 .navrow .btn2:only-child { grid-column: 1 / -1; }

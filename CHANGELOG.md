@@ -2,7 +2,7 @@
 
 ## 2026-11-29 — Content from the QR CONTENT doc + new navigation (Notion ticket 6, "Integrate content we already have")
 
-- **Navigation:** every pathway is now a straight click-through path. Each page ends with Next · Back · Home (main menu). Page tabs and "More to explore" removed.
+- **Navigation:** every pathway is now a straight click-through path. Each page ends with Next · Back · Home (main menu, with a house icon). Page tabs and "More to explore" removed.
 - **Playful Plants** is a picker: an intro page with the four plant illustrations as buttons (name underneath), each leading to that plant's page(s), which end with "Pick another plant".
 - **Main menu** (was "Your index") now has the intro text and a Signpost illustration slot. The top-bar link reads "Menu". The landing button reads "Continue to the Interactive Experience".
 - "Pick up where you left off" restyled to match the other buttons (square, black outline, no colour bar).

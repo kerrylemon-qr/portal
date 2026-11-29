@@ -17,6 +17,7 @@
   var TICK = '<svg class="tick" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1 6.6 4.6 10 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ARROW = '<span aria-hidden="true">→</span>';
   var LARROW = '<span aria-hidden="true">←</span>';
+  var HOME = '<svg class="homeicon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 7.2 8 2l6 5.2M3.6 6v8h3.2v-4.2h2.4V14h3.2V6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var NEWTAB = '<span class="sr"> (opens in a new tab)</span>';
   var SEEN = '<span class="sr">, seen</span>';
 
@@ -124,7 +125,7 @@
       (o.extra || '') +
       '<div class="navrow">' +
       (o.back ? '<a class="btn2" href="' + o.back.href + '">' + LARROW + ' Back<span class="sr"> to ' + esc(o.back.title) + '</span></a>' : '') +
-      '<a class="btn2" href="#/index">Home<span class="sr">: main menu</span></a>' +
+      '<a class="btn2" href="#/index">' + HOME + 'Home<span class="sr">: main menu</span></a>' +
       '</div></nav>';
   }
 

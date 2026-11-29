@@ -61,8 +61,7 @@ p { margin: 0 0 16px; }
 .lead { font-size: 15px; color: #333; }
 h1[tabindex="-1"]:focus { outline: none; } /* focus is moved here for screen readers on each screen change */
 .byline { margin: 0 0 16px; }
-.byline-logo { height: 34px; width: auto; margin-top: 6px; }
-@media (min-width: 960px) { .byline-logo { height: 42px; } }
+.byline span { display: block; font-weight: 500; font-size: 14px; }
 .fig { margin: 0; }
 .fig img { width: 100%; height: auto; margin: 0 0 20px; }
 .fig .caption { margin-top: -12px; }

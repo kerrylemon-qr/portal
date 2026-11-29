@@ -93,6 +93,10 @@
       case 'note': return '<p class="note">' + esc(b.text) + '</p>';
       case 'link': return extLink(b.url, esc(b.label) + ' ' + ARROW, 'textlink');
       case 'image': return image(b);
+      case 'profile':
+        // a portrait over the hairline grid, with a small badge (e.g. B Corp logo) overlapping its corner
+        return '<div class="profile"><div class="profile-grid" aria-hidden="true"></div>' + image(b.photo, 'portrait') +
+          '<div class="badge">' + image(b.badge, 'badge-img') + '</div></div>';
       case 'placeholder': return '<div class="ph content"><div><strong>Coming soon</strong> ' + esc(b.text) + '</div></div>';
       case 'table':
         // explicit roles keep table semantics when CSS stacks rows into cards on phones
@@ -105,8 +109,9 @@
 
   // Blocks laid out with images beside the text on desktop
   function body(blocks, after) {
-    var media = blocks.filter(function (b) { return b.type === 'image'; });
-    var text = blocks.filter(function (b) { return b.type !== 'image'; }).map(block).join('') + (after || '');
+    function isMedia(b) { return b.type === 'image' || b.type === 'profile'; }
+    var media = blocks.filter(isMedia);
+    var text = blocks.filter(function (b) { return !isMedia(b); }).map(block).join('') + (after || '');
     return media.length
       ? '<div class="page-grid"><div class="media">' + media.map(block).join('') + '</div><div class="copy">' + text + '</div></div>'
       : text;

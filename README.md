@@ -25,6 +25,7 @@ This is a **review prototype**. It uses visual Direction A ("Gallery Label") fro
 | `image` | `placeholder` | image slot (placeholder until photos arrive) |
 | `placeholder` | `text` | content still to come (shown in red) |
 | `note` | `text` | small side note |
+| `profile` | `photo`, `badge` (image objects) | portrait over the hairline grid with a small badge overlapping its corner (About Kerry: profile photo + B Corp logo) |
 | `table` | `columns`, `rows` | e.g. the "You said, I changed" log (stacks into cards on phones) |
 
 ## Accessibility (screen readers)

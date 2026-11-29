@@ -9,8 +9,8 @@
   "landing": {
     "subheading": "About the sculpture",
     "illustration": {
-      "src": null,
-      "alt": "",
+      "src": "assets/img/kl-portal-sculpture.jpg",
+      "alt": "Illustration of PORTAL: a long, low deep-purple stone bench that rises into an arch in the middle, like a gateway. Its surface is covered in small white drawings of wild plants. It sits on pale sandy ground under a soft yellow and green sky.",
       "placeholder": "Portal_Sculpture.png"
     },
     "about": "PORTAL is a playful granite bench inspired by the historic boundary of Croydon Common. Its form transforms a line on a map into a place to sit, touch, gather and play. Created with pupils from Ark Oval Primary School, its surface celebrates dandelions, daisies, blackberries and buttercups, with sandblasted drawings designed for making rubbings.",
@@ -19,8 +19,8 @@
   "menu": {
     "title": "Main menu",
     "illustration": {
-      "src": null,
-      "alt": "",
+      "src": "assets/img/kl-portal-signpost.jpg",
+      "alt": "Illustration of a signpost with five painted arms in teal, lilac, light blue, navy and pink, pointing different ways, between pink bushes and white wildflowers.",
       "placeholder": "Signpost.png"
     },
     "intro": "This is an interactive experience to accompany the PORTAL sculpture. Click any of the pathways to learn more about the sculpture, artist, and surrounding nature. This experience allows us to show you all the content and material to enrich your experience of the sculpture and its story."
@@ -44,8 +44,8 @@
                 "placeholder": "Kerry_profile.png"
               },
               "badge": {
-                "src": null,
-                "alt": "",
+                "src": "assets/img/b-corp-logo.png",
+                "alt": "Certified B Corporation",
                 "placeholder": "BCorp.png"
               }
             },
@@ -361,8 +361,8 @@
           "blocks": [
             {
               "type": "image",
-              "src": null,
-              "alt": "",
+              "src": "assets/img/kl-portal-rubbing.jpg",
+              "alt": "Illustration of a hand rubbing a red crayon over a sheet of paper laid on a leafy stem, so the leaf shapes appear on the paper.",
               "placeholder": "Rubbing.png"
             },
             {
@@ -390,9 +390,10 @@
           "blocks": [
             {
               "type": "image",
-              "src": null,
-              "alt": "",
-              "placeholder": "Rubbing.png"
+              "decorative": true,
+              "src": "assets/img/kl-portal-rubbing.jpg",
+              "placeholder": "Rubbing.png",
+              "alt": ""
             },
             {
               "type": "heading",

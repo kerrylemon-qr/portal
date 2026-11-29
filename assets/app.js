@@ -132,7 +132,7 @@
   // ---------- side index (desktop) ----------
   function renderSide(activeSlug) {
     side.innerHTML =
-      '<nav aria-label="Site index"><a class="kerry" href="' + esc(DATA.project.homeUrl) + '"><img src="assets/tori/kerry-lemon.svg" alt="Kerry Lemon\'s website"></a>' +
+      '<nav aria-label="Site index"><a class="kerry" href="' + esc(DATA.project.homeUrl) + '"><img src="assets/img/kerry-lemon-logo.png" alt="Kerry Lemon\'s website"></a>' +
       '<a href="#/" class="ttl-link"><span class="ttl">' + esc(DATA.project.title) + '</span><span class="sr"> home</span></a>' +
       '<p class="sub"><a href="#/index">Main menu</a></p><ul>' +
       DATA.pathways.map(function (p) {

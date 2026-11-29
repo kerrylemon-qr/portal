@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-29 — First illustrations and Kerry's logo (Notion tickets 7 and 8)
+
+- **Kerry's logo** replaces the handwritten "Kerry Lemon" in the phone top bar and the desktop side index (transparent PNG made from `WEB logo.jpg`; alt text "Kerry Lemon's website"). The landing byline is unchanged.
+- **Illustrations stored in the repo** (`assets/img/`, resized for phones): PORTAL sculpture (landing), signpost (main menu), rubbing (both rubbing pages; decorative on page 2 so screen readers don't hear it twice), B Corp logo (About Kerry badge).
+- Alt text drafted for each, waiting for Victoria/Kerry to approve.
+- Still placeholders: Kerry profile photo, Jenny Camp photo, Ark Oval photos, the two Croydon maps, the four plant illustrations, the daisy animation.
+- axe-core: 0 issues on all screens at phone and desktop size.
+
 ## 2026-11-29 — Content from the QR CONTENT doc + new navigation (Notion ticket 6, "Integrate content we already have")
 
 - **One Back button:** the top-bar Back (from change request 1) is removed; the top bar is just Kerry Lemon · Menu on phones and is hidden on desktop (the side index is there). Back lives at the bottom of each page.

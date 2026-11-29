@@ -13,7 +13,8 @@ This is a **review prototype**. It uses visual Direction A ("Gallery Label") fro
 - **Picker pathways** (`"type": "picker"`): an `intro` page, then `items`, each with an `image` (shown as a button with the item's name under it) and its own `pages`.
 - Pathways can be visited in any order. Seen pages and pathways get a tick. This is stored only in the visitor's browser (localStorage); there are no accounts and no tracking.
 - Layout is responsive. On desktop (≥960px) the pathway index stays visible on the left.
-- Handwriting (Kerry's name and accent words) uses the Tori font, supplied as SVG outlines in `assets/tori/`. The font file itself is not included.
+- Kerry's logo is `assets/img/kerry-lemon-logo.png` (transparent PNG made from `WEB logo.jpg`). Handwritten accent words use the Tori font, supplied as SVG outlines in `assets/tori/`. The font file itself is not included.
+- **Images live in `assets/img/`** in this repo and are referenced from `portal.json`. Large illustrations are resized to 1600px wide (JPEG, quality 82) so they load quickly on phone data.
 
 ### Content blocks (in `portal.json`)
 
@@ -52,7 +53,9 @@ Blind and partially sighted visitors will use this with a screen reader (VoiceOv
 Pages have a `title` (the h1) and an optional `subheading`.
 
 ### Images waiting for real files and alt text
-Shown as red placeholders labelled with the expected file name (from the QR CONTENT doc): Portal_Sculpture.png, Signpost.png, Kerry_profile.png, BCorp.png, JennyCamp_profile.png, Schoolkids1.png, Schoolkids2.png, Angela_text1.png, Angela_text2.png, Dandelion/Blackberry/Daisy/Buttercup_illustration.png, DaisyPickingMotion.gif, Rubbing.png.
+In: sculpture illustration (landing), signpost (main menu), rubbing illustration, B Corp logo, Kerry's logo. Alt text drafted by Claude, waiting for approval.
+
+Still red placeholders, labelled with the expected file name (from the QR CONTENT doc): Kerry_profile.png, JennyCamp_profile.png, Schoolkids1.png, Schoolkids2.png, Angela_text1.png, Angela_text2.png, Dandelion/Blackberry/Daisy/Buttercup_illustration.png, DaisyPickingMotion.gif, Rubbing.png.
 
 ## Run locally
 

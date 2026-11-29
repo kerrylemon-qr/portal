@@ -147,7 +147,7 @@
     return '<div class="landing"><div class="landing-grid"><div>' +
       '<p class="eyebrow">' + esc(P.kind) + ' · ' + esc(P.year) + '</p>' +
       '<h1 class="display" tabindex="-1">' + esc(P.title) + '</h1>' +
-      '<p class="byline"><img class="tori" src="assets/tori/a-new-sculpture-by.svg" alt="A new sculpture by"> <span>' + esc(P.artist) + '</span></p>' +
+      '<p class="byline"><img class="tori" src="assets/tori/a-new-sculpture-by.svg" alt="A new sculpture by"> <img class="byline-logo" src="assets/img/kerry-lemon-logo.png" alt="' + esc(P.artist) + '"></p>' +
       '<div class="mobile-only">' + image(L.illustration, 'hero') + '</div>' +
       '<section class="label" aria-labelledby="about-h"><h2 id="about-h">' + esc(L.subheading) + '</h2><p class="lead">' + esc(L.about) + '</p></section>' +
       '<a class="btn" href="#/index"><span>' + esc(L.button) + '</span> ' + ARROW + '</a>' +

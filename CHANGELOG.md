@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-29 — Sculpture Research subheadings removed
+
+- Removed the "Sculpture Research" subheading from the Ark Oval and both Croydon Common pages (the pathway name already shows above the title).
+
 ## 2026-11-29 — First illustrations and Kerry's logo (Notion tickets 7 and 8)
 
 - **Kerry's logo** replaces the handwritten "Kerry Lemon" in the phone top bar and the desktop side index (transparent PNG made from `WEB logo.jpg`; alt text "Kerry Lemon's website"). The landing byline is unchanged.

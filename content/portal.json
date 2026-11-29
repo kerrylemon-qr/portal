@@ -110,7 +110,6 @@
         {
           "slug": "ark-oval",
           "title": "Ark Oval Primary School",
-          "subheading": "Sculpture Research",
           "blocks": [
             {
               "type": "image",
@@ -133,7 +132,6 @@
         {
           "slug": "croydon-common-1",
           "title": "Croydon Common",
-          "subheading": "Sculpture Research",
           "blocks": [
             {
               "type": "image",
@@ -163,7 +161,6 @@
         {
           "slug": "croydon-common-2",
           "title": "The enclosure of Croydon Common",
-          "subheading": "Sculpture Research",
           "blocks": [
             {
               "type": "image",

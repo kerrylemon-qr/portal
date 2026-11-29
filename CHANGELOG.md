@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-29 — Built on the Kerry Lemon QR design system
+
+- New `design-system/` folder: the code version of the Figma library, shared by every Kerry Lemon QR. Tokens (`tokens.json` → `tokens.css`) use the same names as the Figma variables' code syntax; components use the Figma component names. Documented in `design-system/README.md`.
+- The site now matches the PORTAL screens in Figma: no colour chips, no rounded corners, icons on the text baseline, page heading in the text column on desktop, black "Pick another plant" button on plant pages.
+- Lone images sit on the teal Photo grid (Blocks) with a thin teal outline, on phones and desktop. On Daisy only the first image has the grid and the second lines up under it. Images keep their own shape.
+- Kerry's profile sits on the teal grid.
+- Ark Oval: the two placeholders are replaced by four of Emma Brown's photos scattered over the grid (new `photos` block), credited "Photos: Emma Brown".
+- Croydon Enclosure and 1245 until Today: Angela's two maps are in, and both pages credit "Text and map images: Angela Vanegas, East Croydon Community Organisation."
+- Daisy and Buttercup games: full text from the QR CONTENT doc (were placeholders). Blackberry bonus rule in full.
+- `assets/site.css` is now just PORTAL's theme (photo-grid colour).
+- Tori's handwriting font is now a real web font (`design-system/fonts/tori.woff2`), so "a new sculpture by" and "Pick up where you left off" are real text instead of SVG pictures (`assets/tori/` removed).
+- Alt text edits from Tori: rubbing illustration ("…laid on a motif of a leafy stem…"), Kerry's logo ("Kerry Lemon's website. Click to visit."), B Corp badge ("Certified B Corporation Logo").
+
 ## 2026-11-29 — No duplicate menu on desktop
 
 - The desktop side index is hidden on the landing screen and the main menu, so the pathway list never shows twice. Those screens show the top bar (Kerry's logo · Menu) instead; content pages keep the side index.

@@ -2,7 +2,16 @@
 
 Interactive companion site for **PORTAL**, a public sculpture by Kerry Lemon. People reach it by scanning the QR code on the sculpture.
 
-This is a **review prototype**. It uses visual Direction A ("Gallery Label") from the Figma board. The design will change later, and the photos and some pages are placeholders.
+The design comes from the Figma file **Kerry Lemon QR — PORTAL** and is built on the shared **Kerry Lemon QR design system** (Figma library *Kerry Lemon QR — Design System*). Some images and pages are still placeholders.
+
+## Design system
+
+All styling comes from [`design-system/`](design-system/), the code version of the Figma library. Every Kerry Lemon QR uses it, so a change there carries across all the QRs. **[design-system/README.md](design-system/README.md) explains it**: tokens, text styles, every component and how its class maps to the Figma component, and how to theme a QR.
+
+- `design-system/tokens.json` holds the tokens (Figma variables and text styles). `python3 design-system/build.py` turns it into `tokens.css` and draws the photo grids.
+- `design-system/components.css` holds the components and page templates. Class names match the Figma component names (Button/Primary → `.button-primary`, Page nav → `.page-nav`, and so on).
+- `assets/site.css` is PORTAL's theme. It only overrides semantic tokens (for example the photo-grid colour, teal).
+- Work **Figma first, then code**: change the library in Figma and publish it, then update `design-system/` to match.
 
 ## How it works
 
@@ -13,22 +22,25 @@ This is a **review prototype**. It uses visual Direction A ("Gallery Label") fro
 - **Picker pathways** (`"type": "picker"`): an `intro` page, then `items`, each with an `image` (shown as a button with the item's name under it) and its own `pages`.
 - A pathway with `"hidden": true` is left out of the menu and can't be opened (From Drawing to Stone is hidden until its content arrives). Remove the flag to show it.
 - Pathways can be visited in any order. Seen pages and pathways get a tick. This is stored only in the visitor's browser (localStorage); there are no accounts and no tracking.
-- Layout is responsive. On desktop (≥960px) the pathway index stays visible on the left.
-- Kerry's logo is `assets/img/kerry-lemon-logo.png` (transparent PNG made from `WEB logo.jpg`). Handwritten accent words use the Tori font, supplied as SVG outlines in `assets/tori/`. The font file itself is not included.
+- Layout is responsive. On desktop (≥960px) the pathway index (Side index) stays visible on the left of content pages, and images sit in their own column beside the text.
+- Lone images sit on the teal Photo grid with a thin teal outline, on phones and desktop. Images are never cropped.
+- Kerry's logo is `assets/img/kerry-lemon-logo.png` (transparent PNG made from `WEB logo.jpg`). Handwritten accent words use the Tori font, Tori Simpson's own handwriting font, served as a web font from `design-system/fonts/tori.woff2` (text style `text/handwriting`). Because they're real text, screen readers read them and they grow with the phone's text size.
 - **Images live in `assets/img/`** in this repo and are referenced from `portal.json`. Large illustrations are resized to 1600px wide (JPEG, quality 82) so they load quickly on phone data.
 
 ### Content blocks (in `portal.json`)
 
 | type | fields | use |
 |---|---|---|
-| `text` | `text` | paragraph |
+| `text` | `text` | paragraph (a line break in the text starts a new line) |
+| `lead` | `text` | larger intro paragraph |
 | `list` | `items`, `ordered` | numbered (or bulleted) list, e.g. game steps |
 | `heading` | `text` | small heading inside a page (e.g. "Step 1") |
 | `link` | `label`, `url` | external link (opens in a new tab) |
-| `image` | `placeholder` | image slot (placeholder until photos arrive) |
+| `image` | `src`, `alt`, `caption`, `placeholder` | an image at its own shape (red placeholder until the file arrives). The first image on a page sits on the photo grid |
+| `photos` | `photos` (up to 4 × `src`, `alt`), `credit` | photo gallery scattered over the photo grid, with a credit (Ark Oval) |
 | `placeholder` | `text` | content still to come (shown in red) |
 | `note` | `text` | small side note |
-| `profile` | `photo`, `badge` (image objects) | portrait over the hairline grid with a small badge overlapping its corner (About Kerry: profile photo + B Corp logo) |
+| `profile` | `photo`, `badge` (image objects) | portrait over the photo grid with a small badge overlapping its corner (About Kerry: profile photo + B Corp logo) |
 | `table` | `columns`, `rows` | e.g. the "You said, I changed" log (stays a two-column table on phones) |
 
 ## Accessibility (screen readers)
@@ -43,20 +55,19 @@ Blind and partially sighted visitors will use this with a screen reader (VoiceOv
   - When `src` is set, `alt` **must** be filled in. Missing alt text shows a warning in the browser console.
   - Use `"decorative": true` only for purely decorative images (screen readers skip them).
 - **How to write alt text:** describe what matters in the image for this page, in 1–2 plain sentences. Don't start with "Image of" or "Photo of". Include any visible text, and name people only if they've agreed to be named. If the caption already says it, the alt text shouldn't repeat it word for word. Claude drafts alt text for each new image; Victoria/Kerry approve it.
-- **Handwritten words** (Tori, in `assets/tori/`) are images, so each has alt text giving the same words.
 - **Every screen has exactly one heading (h1).** When the screen changes, focus moves to that heading so the screen reader announces where you are.
 - **The Back button says where it goes** (e.g. "Back to Public Art"); there is only one Back, at the bottom of each page. Page tabs say "page 1 of 2", and finished pathways say ", seen".
-- **Colour is never the only cue**, and arrows, ticks and colour chips are hidden from screen readers (their meaning is in the text).
+- **Colour is never the only cue**, and arrows and ticks are hidden from screen readers (their meaning is in the text). The photo grids are decorative and hidden too.
 - External links say "(opens in a new tab)".
 - Motion is switched off for visitors who set "reduce motion" on their phone.
-- Checked with axe-core (WCAG 2.2 AA): no issues on any screen at phone or desktop size (24 Oct 2026).
+- Checked with axe-core (WCAG 2.2 AA): no issues on any screen at phone or desktop size (29 Nov 2026, after the design-system rebuild).
 
 Pages have a `title` (the h1) and an optional `subheading`.
 
 ### Images waiting for real files and alt text
-In: sculpture illustration (landing), signpost (main menu), rubbing illustration, B Corp logo, Kerry's logo. Alt text drafted by Claude, waiting for approval.
+In: sculpture illustration (landing), signpost (main menu), rubbing illustration, B Corp logo, Kerry's logo, the two Croydon Enclosure maps (Angela Vanegas) and four Ark Oval photos (Emma Brown). Alt text drafted by Claude, waiting for approval.
 
-Still red placeholders, labelled with the expected file name (from the QR CONTENT doc): Kerry_profile.png, JennyCamp_profile.png, Schoolkids1.png, Schoolkids2.png, Angela_text1.png, Angela_text2.png, Dandelion/Blackberry/Daisy/Buttercup_illustration.png, DaisyPickingMotion.gif, Rubbing.png.
+Still red placeholders, labelled with the expected file name (from the QR CONTENT doc): Kerry_profile.png, JennyCamp_profile.png, Dandelion/Blackberry/Daisy/Buttercup_illustration.png, DaisyPickingMotion.gif.
 
 ## Run locally
 

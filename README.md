@@ -21,6 +21,7 @@ This is a **review prototype**. It uses visual Direction A ("Gallery Label") fro
 | type | fields | use |
 |---|---|---|
 | `text` | `text` | paragraph |
+| `list` | `items`, `ordered` | numbered (or bulleted) list, e.g. game steps |
 | `heading` | `text` | small heading inside a page (e.g. "Step 1") |
 | `link` | `label`, `url` | external link (opens in a new tab) |
 | `image` | `placeholder` | image slot (placeholder until photos arrive) |

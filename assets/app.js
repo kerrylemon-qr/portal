@@ -91,6 +91,9 @@
     switch (b.type) {
       case 'text': return '<p>' + esc(b.text) + '</p>';
       case 'heading': return '<h2 class="blockhead">' + esc(b.text) + '</h2>';
+      case 'list':
+        var tag = b.ordered ? 'ol' : 'ul';
+        return '<' + tag + ' class="list">' + b.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</' + tag + '>';
       case 'note': return '<p class="note">' + esc(b.text) + '</p>';
       case 'link': return extLink(b.url, esc(b.label) + ' ' + ARROW, 'textlink');
       case 'image': return image(b);

@@ -78,6 +78,9 @@ h1[tabindex="-1"]:focus { outline: none; } /* focus is moved here for screen rea
 .ph.content { border: 1px dashed #d9534f; background: #fdf0ef; text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 400; padding: 28px 22px; text-align: left; place-items: start; }
 .ph.content strong { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 8px; }
 .caption { font-size: 12px; color: var(--grey); margin: -12px 0 20px; }
+.list { margin: 0 0 16px; padding-left: 22px; }
+.list li { margin: 0 0 8px; padding-left: 4px; }
+.list li::marker { font-weight: 600; }
 .note { font-size: 13px; color: var(--grey); border-left: 2px solid var(--line); padding-left: 12px; }
 
 /* wall label */

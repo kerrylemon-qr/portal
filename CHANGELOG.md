@@ -1,7 +1,9 @@
 # Changelog
 
-## 2026-11-29 — Sculpture Research subheadings removed
+## 2026-11-29 — Synced with the updated QR CONTENT doc
 
+- Croydon Common page titles from the doc: "The Croydon Enclosure" and "1245 until Today". Angela's credit now only on the second page, as in the doc.
+- Dandelion game ("What time is it?") and Blackberry game ("Sweet or Sour?") text added from the doc. New `list` block for numbered steps.
 - Removed the "Sculpture Research" subheading from the Ark Oval and both Croydon Common pages (the pathway name already shows above the title).
 
 ## 2026-11-29 — First illustrations and Kerry's logo (Notion tickets 7 and 8)

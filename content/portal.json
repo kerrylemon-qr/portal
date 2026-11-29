@@ -131,7 +131,7 @@
         },
         {
           "slug": "croydon-common-1",
-          "title": "Croydon Common",
+          "title": "The Croydon Enclosure",
           "blocks": [
             {
               "type": "image",
@@ -151,16 +151,12 @@
             {
               "type": "text",
               "text": "There were several gravel tracks across Croydon Common that were gated to prevent livestock from straying onto the highway. The Coney Lane Gate spanned what is now Cherry Orchard Road, near its junction with another track (which later became Cross Road). Some 60 yards south around the bend, there was a pound to contain animals who had succeeded in getting out."
-            },
-            {
-              "type": "note",
-              "text": "Text written by Angela Vanegas, East Croydon Community Organisation."
             }
           ]
         },
         {
           "slug": "croydon-common-2",
-          "title": "The enclosure of Croydon Common",
+          "title": "1245 until Today",
           "blocks": [
             {
               "type": "image",
@@ -222,7 +218,7 @@
             {
               "slug": "dandelion-game",
               "title": "Dandelion Game",
-              "subheading": "Blow Out the Candles",
+              "subheading": "What time is it?",
               "blocks": [
                 {
                   "type": "image",
@@ -232,11 +228,28 @@
                 },
                 {
                   "type": "text",
-                  "text": "Here is how you play the dandelion game:"
+                  "text": "In this fun mini-game, we’re guessing what time it is by how many breaths it takes to blow all the dandelion seeds off the dandelion head! Ready?"
                 },
                 {
-                  "type": "placeholder",
-                  "text": "Dandelion game instructions."
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    "Take a big deep breath in",
+                    "Blow as hard as you can spraying the dandelion seeds away",
+                    "After your first breath, you say “1 o’clock”",
+                    "Take another breath and blow again",
+                    "Now you say “2 o’clock”",
+                    "Keep going until you’ve blown all the seeds away. Whatever number you get to is your guess of the time!",
+                    "Play with your friends and family. Whoever gets closest to the real time is the winner!"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": "Every seed you blow away from the dandelion is attached to a small little parachute made by nature called a pappus. The dandelion seed will ride on the wind, until it lands in arable soil (or not), and grows a new dandelion!"
+                },
+                {
+                  "type": "text",
+                  "text": "This time guessing game originated from a time when shepherds used the opening and closing of dandelion flowers as a way to tell the time of day. The first mention of this time guessing game is from a 1876 childrens periodical called “Aunt Judy’s Magazine”."
                 }
               ]
             }
@@ -254,7 +267,7 @@
             {
               "slug": "blackberry-game",
               "title": "Blackberry Game",
-              "subheading": "Squishy Blackberry",
+              "subheading": "Sweet or Sour?",
               "blocks": [
                 {
                   "type": "image",
@@ -264,11 +277,22 @@
                 },
                 {
                   "type": "text",
-                  "text": "Here is how you play the blackberry game:"
+                  "text": "For this mini-game all you need to do is find a blackberry bush! Challenge your friends that you know blackberries better than them. No cheating!"
                 },
                 {
-                  "type": "placeholder",
-                  "text": "Blackberry game instructions."
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    "Decide who is going to guess first, second, etc.",
+                    "Pick which blackberry you want to eat",
+                    "State to the group if you think the blackberry is going to be sweet or sour",
+                    "Eat your blackberry and with an exaggerated facial expression let the group know if you were right or wrong.",
+                    "If you are right you get +1 point. If you are wrong you get no points!"
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": "BONUS: Let everyone else guess if your blackberry is sweet or sour."
                 }
               ]
             }

@@ -3,6 +3,7 @@
 ## 2026-11-29 — Change Log: Stage column removed
 
 - The Change Log table now has two columns, Community feedback and Project change, matching the QR CONTENT doc.
+- On phones it now stays a proper two-column table (smaller text, a divider between the columns) instead of stacking into cards.
 
 ## 2026-11-29 — Synced with the updated QR CONTENT doc
 

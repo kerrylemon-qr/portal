@@ -103,7 +103,7 @@
           '<div class="badge">' + image(b.badge, 'badge-img') + '</div></div>';
       case 'placeholder': return '<div class="ph content"><div><strong>Coming soon</strong> ' + esc(b.text) + '</div></div>';
       case 'table':
-        // explicit roles keep table semantics when CSS stacks rows into cards on phones
+        // explicit roles keep table semantics in every browser
         return '<div class="tablewrap" tabindex="0" role="region" aria-label="' + esc(b.caption || 'Table') + '"><table role="table">' + (b.caption ? '<caption class="sr">' + esc(b.caption) + '</caption>' : '') +
           '<thead role="rowgroup"><tr role="row">' + b.columns.map(function (c) { return '<th role="columnheader" scope="col">' + esc(c) + '</th>'; }).join('') +
           '</tr></thead><tbody role="rowgroup">' + b.rows.map(function (r) { return '<tr role="row">' + r.map(function (c, i) { return '<td role="cell" data-label="' + esc(b.columns[i]) + '">' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';

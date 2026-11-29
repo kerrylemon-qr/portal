@@ -29,7 +29,7 @@ This is a **review prototype**. It uses visual Direction A ("Gallery Label") fro
 | `placeholder` | `text` | content still to come (shown in red) |
 | `note` | `text` | small side note |
 | `profile` | `photo`, `badge` (image objects) | portrait over the hairline grid with a small badge overlapping its corner (About Kerry: profile photo + B Corp logo) |
-| `table` | `columns`, `rows` | e.g. the "You said, I changed" log (stacks into cards on phones) |
+| `table` | `columns`, `rows` | e.g. the "You said, I changed" log (stays a two-column table on phones) |
 
 ## Accessibility (screen readers)
 
@@ -48,7 +48,6 @@ Blind and partially sighted visitors will use this with a screen reader (VoiceOv
 - **The Back button says where it goes** (e.g. "Back to Public Art"); there is only one Back, at the bottom of each page. Page tabs say "page 1 of 2", and finished pathways say ", seen".
 - **Colour is never the only cue**, and arrows, ticks and colour chips are hidden from screen readers (their meaning is in the text).
 - External links say "(opens in a new tab)".
-- The "You said, I changed" table keeps its row and column meaning when it turns into cards on phones.
 - Motion is switched off for visitors who set "reduce motion" on their phone.
 - Checked with axe-core (WCAG 2.2 AA): no issues on any screen at phone or desktop size (24 Oct 2026).
 

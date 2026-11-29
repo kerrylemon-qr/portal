@@ -3,7 +3,7 @@
            #/p/<pathway>/<page>                 a normal pathway (a click-through path)
            #/p/<pathway>                        a "picker" pathway (e.g. Playful Plants)
            #/p/<pathway>/<item>/<page>          a page inside one picker item
-   Every page ends with Next (if there is a next page) · Back · Home.
+   Every page ends with Next (if there is a next page) · Back · Home. There is no Back in the top bar.
    Explored state is stored on the visitor's device only (localStorage).
    Accessibility: every screen has one h1; on each screen change focus moves to
    that h1 so screen readers announce it; images need `alt` (see README). */
@@ -222,36 +222,16 @@
     return r.pg.title !== name ? name + ', ' + r.pg.title : name;
   }
 
-  // ---------- app-style navigation (top bar Back) ----------
-  // `trail` is the list of screens visited in this session, so the top Back retraces
-  // the visitor's own path. If they arrived directly (e.g. a QR or shared link),
-  // it goes up a level instead: plant page -> plant picker -> main menu -> landing.
-  var backBtn = document.getElementById('back');
+  // ---------- screen history (only used to pick the slide direction) ----------
   var indexLink = document.querySelector('.topbar .indexlink');
   var trail = [];
   var first = true;
-  var goingBack = false;
-
   function current() { var h = location.hash.replace(/^#\/?/, ''); return h ? '#/' + h : '#/'; }
-  function parentOf(hash) {
-    var r = resolve(hash);
-    if (r.view === 'landing') return null;
-    if (r.view === 'index') return '#/';
-    if (r.view === 'page' && r.seq.item) return '#/p/' + r.p.slug;
-    return '#/index';
-  }
-  function backTarget() { return trail.length > 1 ? trail[trail.length - 2] : parentOf(current()); }
-  backBtn.addEventListener('click', function () {
-    if (trail.length > 1) { history.back(); return; }
-    var up = parentOf(current());
-    if (up) { trail = []; goingBack = true; location.replace(up); }
-  });
 
   // ---------- router ----------
   function route() {
     var here = current(), dir;
-    if (goingBack) { dir = 'bwd'; goingBack = false; trail.push(here); }
-    else if (trail.length > 1 && trail[trail.length - 2] === here) { dir = 'bwd'; trail.pop(); }
+    if (trail.length > 1 && trail[trail.length - 2] === here) { dir = 'bwd'; trail.pop(); }
     else if (trail[trail.length - 1] !== here) { dir = 'fwd'; trail.push(here); }
     else { dir = 'fwd'; }
 
@@ -265,10 +245,6 @@
     main.classList.remove('fwd', 'bwd', 'first'); void main.offsetWidth;
     main.innerHTML = html; main.classList.add(first ? 'first' : dir);
 
-    // Top Back: hidden on the landing screen; label says where it goes
-    backBtn.hidden = r.view === 'landing';
-    var bt = backTarget();
-    backBtn.setAttribute('aria-label', 'Back to ' + (bt ? screenName(bt) : 'the start'));
     if (r.view === 'index') indexLink.setAttribute('aria-current', 'page'); else indexLink.removeAttribute('aria-current');
 
     document.title = title + ' · Kerry Lemon';

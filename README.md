@@ -42,7 +42,7 @@ Blind and partially sighted visitors will use this with a screen reader (VoiceOv
 - **How to write alt text:** describe what matters in the image for this page, in 1–2 plain sentences. Don't start with "Image of" or "Photo of". Include any visible text, and name people only if they've agreed to be named. If the caption already says it, the alt text shouldn't repeat it word for word. Claude drafts alt text for each new image; Victoria/Kerry approve it.
 - **Handwritten words** (Tori, in `assets/tori/`) are images, so each has alt text giving the same words.
 - **Every screen has exactly one heading (h1).** When the screen changes, focus moves to that heading so the screen reader announces where you are.
-- **The Back button says where it goes** (e.g. "Back to the index"). Page tabs say "page 1 of 2", and finished pathways say ", seen".
+- **The Back button says where it goes** (e.g. "Back to Public Art"); there is only one Back, at the bottom of each page. Page tabs say "page 1 of 2", and finished pathways say ", seen".
 - **Colour is never the only cue**, and arrows, ticks and colour chips are hidden from screen readers (their meaning is in the text).
 - External links say "(opens in a new tab)".
 - The "You said, I changed" table keeps its row and column meaning when it turns into cards on phones.

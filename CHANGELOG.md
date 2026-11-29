@@ -2,6 +2,7 @@
 
 ## 2026-11-29 — Content from the QR CONTENT doc + new navigation (Notion ticket 6, "Integrate content we already have")
 
+- **One Back button:** the top-bar Back (from change request 1) is removed; the top bar is just Kerry Lemon · Menu on phones and is hidden on desktop (the side index is there). Back lives at the bottom of each page.
 - **Navigation:** every pathway is now a straight click-through path. Each page ends with Next · Back · Home (main menu, with a house icon). Page tabs and "More to explore" removed.
 - **Playful Plants** is a picker: an intro page with the four plant illustrations as buttons (name underneath), each leading to that plant's page(s), which end with "Pick another plant".
 - **Main menu** (was "Your index") now has the intro text and a Signpost illustration slot. The top-bar link reads "Menu". The landing button reads "Continue to the Interactive Experience".

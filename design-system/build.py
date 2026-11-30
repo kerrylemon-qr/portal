@@ -76,7 +76,7 @@ def build_tokens():
 
 
 # ---------------------------------------------------------------- photo grids
-# Blocks style: 40px cells ('#') with 1px inside strokes, plus hatched blocks
+# Blocks style: 40px cells ('#') with 1px lines (one line where cells meet), plus hatched blocks
 # (45° lines every 8px inside a stroked box). Copied from the Photo grid
 # component (Style=Blocks) in the Figma library. The SVGs are drawn in black and
 # used as CSS masks, so the colour comes from the theme (--photo-grid-colour).
@@ -126,6 +126,20 @@ GRIDS = {
                  '############.', '.###########.', '...#####.....'],
         'hatch': [(0, 80, 80, 160), (440, 0, 80, 80)],
     },
+    # Portrait grids (Figma: Size=Portrait top / middle / bottom, Pattern=1-4), behind illustrations.
+    # Stacked top + n x middle + bottom so the grid runs about as long as the text beside it.
+    'portrait-top-1': {'size': (520, 320), 'rows': ['..########...', '..########...', '##########...', '#############', '#############', '#############', '############.', '############.'], 'hatch': [(400, 0, 120, 120)]},
+    'portrait-middle-1': {'size': (520, 160), 'rows': ['.###########.', '.############', '############.', '..###########'], 'hatch': []},
+    'portrait-bottom-1': {'size': (520, 160), 'rows': ['...#########.', '...########..', '...######....', '.#####.......'], 'hatch': [(0, 0, 120, 120)]},
+    'portrait-top-2': {'size': (520, 320), 'rows': ['...#########.', '...##########', '#############', '.############', '#############', '#############', '############.', '############.'], 'hatch': [(0, 0, 120, 80)]},
+    'portrait-middle-2': {'size': (520, 160), 'rows': ['#############', '.############', '############.', '..###########'], 'hatch': []},
+    'portrait-bottom-2': {'size': (520, 160), 'rows': ['..#######....', '...######....', '..#######....', '....########.'], 'hatch': [(360, 0, 160, 120)]},
+    'portrait-top-3': {'size': (520, 320), 'rows': ['##...#######.', '##...########', '#############', '#############', '.############', '.############', '.###########.', '############.'], 'hatch': [(80, 0, 120, 80)]},
+    'portrait-middle-3': {'size': (520, 160), 'rows': ['.############', '.###########.', '############.', '#############'], 'hatch': []},
+    'portrait-bottom-3': {'size': (520, 160), 'rows': ['....########.', '....#######..', '....########.', '..#######....'], 'hatch': [(0, 0, 160, 120)]},
+    'portrait-top-4': {'size': (520, 320), 'rows': ['...########..', '.##########..', '..#########..', '..###########', '#############', '#############', '..###########', '..##########.'], 'hatch': [(440, 0, 80, 120)]},
+    'portrait-middle-4': {'size': (520, 160), 'rows': ['#############', '.############', '..##########.', '#############'], 'hatch': []},
+    'portrait-bottom-4': {'size': (520, 160), 'rows': ['..##########.', '.####....###.', '..###....##..', '...##....#...'], 'hatch': [(200, 40, 160, 120)]},
 }
 
 
@@ -137,7 +151,7 @@ def build_grids():
         for y, row in enumerate(g['rows']):
             for x, c in enumerate(row):
                 if c == '#':
-                    el.append('<rect x="%g" y="%g" width="39" height="39"/>' % (x * CELL + 0.5, y * CELL + 0.5))
+                    el.append('<rect x="%d" y="%d" width="%d" height="%d"/>' % (x * CELL, y * CELL, CELL, CELL))
         defs = []
         for i, (hx, hy, hw, hh) in enumerate(g['hatch']):
             cid = 'h%d' % i
@@ -146,10 +160,12 @@ def build_grids():
             for o in range(-hh, hw + 1, 8):  # "\" lines, 8px apart
                 lines.append('M%d %d l%d %d' % (hx + o, hy, hh, hh))
             el.append('<path clip-path="url(#%s)" d="%s"/>' % (cid, ' '.join(lines)))
-            el.append('<rect x="%g" y="%g" width="%d" height="%d"/>' % (hx + 0.5, hy + 0.5, hw - 1, hh - 1))
-        svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d">'
+            el.append('<rect x="%d" y="%d" width="%d" height="%d"/>' % (hx, hy, hw, hh))
+        # Lines are centred on the cell edges, so neighbouring cells share one 1px line (as in Figma: stroke
+        # align Center). The viewBox has 0.5px extra on each side so the outer lines aren't cut in half.
+        svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.5 -0.5 %d %d" width="%d" height="%d">'
                '<defs>%s</defs><g fill="none" stroke="#000" stroke-width="1">%s</g></svg>\n'
-               % (w, h, w, h, ''.join(defs), ''.join(el)))
+               % (w + 1, h + 1, w + 1, h + 1, ''.join(defs), ''.join(el)))
         with open(os.path.join(HERE, 'grids', 'blocks-%s.svg' % name), 'w') as f:
             f.write(svg)
     print('wrote grids/blocks-{%s}.svg' % ','.join(GRIDS))

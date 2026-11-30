@@ -85,7 +85,8 @@ Class names match the Figma component names (kebab-case, with `__part` for the l
 | Placeholder/Content | `.placeholder-content` | Red: content that hasn't arrived yet. |
 | List item | `.list` > `.list-item` | Numbered steps. |
 | Image (State=Image / Placeholder, Grid=None / Blocks) | `.image`, `.image__img`, `.image__placeholder`, `.image--framed`, `.image--inset` | Images keep their own shape and are never cropped. `--framed` = Grid=Blocks: inset by `spacing/2xl` with the Photo grid behind and a 1px outline in the grid colour. `--inset` lines a second image up under a framed one. |
-| Photo grid (Style=Blocks; Size=Tall / Wide / Small / Landscape; Pattern=1–4) | `.photo-grid .photo-grid--tall` … `--landscape`, `--landscape-2`, `-3`, `-4` | Uneven-edged grid behind photos. Drawn from `grids/*.svg` as a mask, so it takes `--photo-grid-colour`. Landscape (behind lone images) has 4 patterns with different ragged edges and hatch blocks, so neighbouring pages look different. |
+| Photo grid (Style=Blocks; Size=Tall / Wide / Small / Landscape / Portrait top · middle · bottom; Pattern=1–4) | `.photo-grid .photo-grid--tall` … `--landscape`, `--landscape-2`, `-3`, `-4` | Uneven-edged grid behind photos. Drawn from `grids/*.svg` as a mask, so it takes `--photo-grid-colour`. Landscape (behind lone photos and maps) has 4 patterns with different ragged edges and hatch blocks, so neighbouring pages look different. Portrait (behind illustrations) is stacked from pieces: top, any number of middles, bottom (`.photo-grid-stack` > `.photo-grid-piece--top-1` …). |
+| Illustration | `.illustration`, `__stack`, `__img` | A lone illustration on a Portrait grid, inset by `spacing/2xl` with the grid-colour outline. `app.js` adds middle pieces until the grid is about as long as the text beside it (desktop; one middle on phones). The credit ("Illustration: Sabrina Tian") sits under the grid. |
 | Profile (Grid=Blocks) | `.profile`, `__portrait`, `__badge` | Portrait, B Corp badge on its corner, Small grid behind. |
 | Photo gallery (layout A) | `.photo-gallery`, `__stage`, `__photo` | Up to 4 photos scattered over the grid (Tall on phones, Wide on desktop), credit underneath. Matches the Ark Oval screen. |
 | Picker card (Default / Seen) | `.picker` > `.picker-card` | Illustration is the button; 2 columns on phones, 4 on desktop. |
@@ -109,7 +110,7 @@ If a QR needs something the system doesn't have, add it in Figma first (a new to
 
 ## 4. Photo grids
 
-`build.py` draws the Blocks grids (Tall, Wide, Small and the four Landscape patterns) from the cell maps in `GRIDS` (40px cells, 1px lines, hatched blocks with 45° lines every 8px), copied from the Photo grid component in Figma. They are black, and CSS colours them through a mask. If the grid changes in Figma, update `GRIDS` and run `build.py`. The Graph paper style is in Figma but not used on any screen yet, so it is not in code.
+`build.py` draws the Blocks grids (Tall, Wide, Small, the four Landscape patterns and the Portrait pieces) from the cell maps in `GRIDS` (40px cells, 1px lines shared where cells meet so every line is the same weight, hatched blocks with 45° lines every 8px), copied from the Photo grid component in Figma. They are black, and CSS colours them through a mask. If the grid changes in Figma, update `GRIDS` and run `build.py`. The Graph paper style is in Figma but not used on any screen yet, so it is not in code.
 
 ## 5. Known gaps (to tidy in Figma)
 

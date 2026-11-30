@@ -229,8 +229,43 @@ ul.list .list-item::before { content: "•"; }
 .photo-grid--landscape-2 { --photo-grid-svg: url("grids/blocks-landscape-2.svg"); aspect-ratio: 520 / 360; }
 .photo-grid--landscape-3 { --photo-grid-svg: url("grids/blocks-landscape-3.svg"); aspect-ratio: 520 / 360; }
 .photo-grid--landscape-4 { --photo-grid-svg: url("grids/blocks-landscape-4.svg"); aspect-ratio: 520 / 360; }
+.photo-grid--portrait { --photo-grid-svg: url("grids/blocks-portrait.svg"); aspect-ratio: 520 / 640; }
+.photo-grid--portrait-2 { --photo-grid-svg: url("grids/blocks-portrait-2.svg"); aspect-ratio: 520 / 640; }
+.photo-grid--portrait-3 { --photo-grid-svg: url("grids/blocks-portrait-3.svg"); aspect-ratio: 520 / 640; }
+.photo-grid--portrait-4 { --photo-grid-svg: url("grids/blocks-portrait-4.svg"); aspect-ratio: 520 / 640; }
 /* stacking: anything holding a photo grid makes its own layer so z-index -1 stays behind its photos */
 .image, .profile, .photo-gallery { isolation: isolate; }
+
+/* ------------------------------------------------------------------ Illustration */
+/* A lone illustration on a Portrait grid: inset by spacing/2xl with the grid-colour outline; the credit sits under
+   the grid. The grid is stacked from pieces (Figma: Photo grid Size=Portrait top / middle / bottom):
+   top + n x middle + bottom. app.js picks n so the grid runs about as long as the text beside it on desktop
+   (n = 1 on phones). Never cropped. */
+.illustration { display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.illustration__stack { display: grid; isolation: isolate; }
+.illustration__stack > * { grid-area: 1 / 1; }
+.illustration__img { align-self: start; margin: var(--spacing-2xl) 0 0 var(--spacing-2xl); width: calc(100% - var(--spacing-2xl)); height: auto; }
+img.illustration__img { outline: var(--shape-line-width) solid var(--photo-grid-colour); }
+.photo-grid-stack { display: flex; flex-direction: column; z-index: -1; pointer-events: none; }
+.photo-grid-piece {
+  display: block; width: 100%; background: var(--photo-grid-colour);
+  -webkit-mask: var(--photo-grid-svg) 0 0 / 100% 100% no-repeat; mask: var(--photo-grid-svg) 0 0 / 100% 100% no-repeat;
+}
+.photo-grid-piece + .photo-grid-piece { margin-top: -0.192%; } /* pieces share their joining line (1/521 of the width) */
+.photo-grid-piece--top { aspect-ratio: 521 / 321; }
+.photo-grid-piece--middle, .photo-grid-piece--bottom { aspect-ratio: 521 / 161; }
+.photo-grid-piece--top-1 { --photo-grid-svg: url("grids/blocks-portrait-top-1.svg"); }
+.photo-grid-piece--middle-1 { --photo-grid-svg: url("grids/blocks-portrait-middle-1.svg"); }
+.photo-grid-piece--bottom-1 { --photo-grid-svg: url("grids/blocks-portrait-bottom-1.svg"); }
+.photo-grid-piece--top-2 { --photo-grid-svg: url("grids/blocks-portrait-top-2.svg"); }
+.photo-grid-piece--middle-2 { --photo-grid-svg: url("grids/blocks-portrait-middle-2.svg"); }
+.photo-grid-piece--bottom-2 { --photo-grid-svg: url("grids/blocks-portrait-bottom-2.svg"); }
+.photo-grid-piece--top-3 { --photo-grid-svg: url("grids/blocks-portrait-top-3.svg"); }
+.photo-grid-piece--middle-3 { --photo-grid-svg: url("grids/blocks-portrait-middle-3.svg"); }
+.photo-grid-piece--bottom-3 { --photo-grid-svg: url("grids/blocks-portrait-bottom-3.svg"); }
+.photo-grid-piece--top-4 { --photo-grid-svg: url("grids/blocks-portrait-top-4.svg"); }
+.photo-grid-piece--middle-4 { --photo-grid-svg: url("grids/blocks-portrait-middle-4.svg"); }
+.photo-grid-piece--bottom-4 { --photo-grid-svg: url("grids/blocks-portrait-bottom-4.svg"); }
 
 /* ------------------------------------------------------------------ Profile (Grid=Blocks) */
 /* 342 x 400 in Figma: portrait 324 square, B Corp badge 92 on its corner, Small grid behind. */

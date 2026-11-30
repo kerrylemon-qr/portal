@@ -12,7 +12,9 @@
       "src": "assets/img/kl-portal-sculpture.jpg",
       "alt": "Illustration of PORTAL: a long, low deep-purple stone bench that rises into an arch in the middle, like a gateway. Its surface is covered in small white drawings of wild plants. It sits on pale sandy ground under a soft yellow and green sky.",
       "placeholder": "Portal_Sculpture.png",
-      "grid": 1
+      "grid": 1,
+      "illustration": true,
+      "credit": "Illustration: Sabrina Tian"
     },
     "about": "PORTAL is a playful granite bench inspired by the historic boundary of Croydon Common. Its form transforms a line on a map into a place to sit, touch, gather and play. Created with pupils from Ark Oval Primary School, its surface celebrates dandelions, daisies, blackberries and buttercups, with sandblasted drawings designed for making rubbings.",
     "button": "Continue to the Interactive Experience"
@@ -23,7 +25,9 @@
       "src": "assets/img/kl-portal-signpost.jpg",
       "alt": "Illustration of a signpost with five painted arms in teal, lilac, light blue, navy and pink, pointing different ways, between pink bushes and white wildflowers.",
       "placeholder": "Signpost.png",
-      "grid": 2
+      "grid": 2,
+      "illustration": true,
+      "credit": "Illustration: Sabrina Tian"
     },
     "intro": "This is an interactive experience to accompany the PORTAL sculpture. Click any of the pathways to learn more about the sculpture, artist, and surrounding nature. This experience allows us to show you all the content and material to enrich your experience of the sculpture and its story."
   },
@@ -41,8 +45,8 @@
             {
               "type": "profile",
               "photo": {
-                "src": null,
-                "alt": "",
+                "src": "assets/img/kerry-lemon-profile.jpg",
+                "alt": "Kerry Lemon smiling, with short blonde hair, round red glasses and a crown of orange and red flowers.",
                 "placeholder": "Kerry_profile.png"
               },
               "badge": {
@@ -87,8 +91,8 @@
           "blocks": [
             {
               "type": "image",
-              "src": null,
-              "alt": "",
+              "src": "assets/img/jenny-camp-profile.jpg",
+              "alt": "Jenny Camp, with long copper hair and a fringe, in front of a wall sculpture: a pink crackle-glazed wall piece with blue edges and a blue knotted form.",
               "placeholder": "JennyCamp_profile.png",
               "grid": 3
             },
@@ -244,7 +248,9 @@
                   "src": null,
                   "alt": "",
                   "placeholder": "Dandelion_illustration.png",
-                  "grid": 1
+                  "grid": 3,
+                  "illustration": true,
+                  "credit": "Illustration: Sabrina Tian"
                 },
                 {
                   "type": "text",
@@ -294,7 +300,9 @@
                   "src": null,
                   "alt": "",
                   "placeholder": "Blackberry_illustration.png",
-                  "grid": 3
+                  "grid": 4,
+                  "illustration": true,
+                  "credit": "Illustration: Sabrina Tian"
                 },
                 {
                   "type": "text",
@@ -338,7 +346,9 @@
                   "src": null,
                   "alt": "",
                   "placeholder": "Daisy_illustration.png",
-                  "grid": 4
+                  "grid": 1,
+                  "illustration": true,
+                  "credit": "Illustration: Sabrina Tian"
                 },
                 {
                   "type": "image",
@@ -415,7 +425,9 @@
                   "src": null,
                   "alt": "",
                   "placeholder": "Buttercup_illustration.png",
-                  "grid": 2
+                  "grid": 2,
+                  "illustration": true,
+                  "credit": "Illustration: Sabrina Tian"
                 },
                 {
                   "type": "text",
@@ -458,7 +470,9 @@
               "src": "assets/img/kl-portal-rubbing.jpg",
               "alt": "Illustration of a hand rubbing a red crayon over a sheet of paper laid on a motif of a leafy stem, so the leaf shapes appear on the paper.",
               "placeholder": "Rubbing.png",
-              "grid": 3
+              "grid": 3,
+              "illustration": true,
+              "credit": "Illustration: Sabrina Tian"
             },
             {
               "type": "heading",
@@ -489,7 +503,9 @@
               "src": "assets/img/kl-portal-rubbing.jpg",
               "placeholder": "Rubbing.png",
               "alt": "",
-              "grid": 1
+              "grid": 4,
+              "illustration": true,
+              "credit": "Illustration: Sabrina Tian"
             },
             {
               "type": "heading",
@@ -652,6 +668,10 @@
       "role": "Photography credit",
       "name": "Emma Brown",
       "url": "https://www.emmabrownphotography.com/"
+    },
+    {
+      "role": "Illustration credit",
+      "name": "Sabrina Tian"
     }
   ]
 }

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-30 — Kerry and Jenny photos
+
+- Kerry's profile photo (with the B Corp badge) and Jenny Camp's photo replace the red placeholders, with alt text drafted for approval.
+
+## 2026-11-29 — Illustrations on longer grids, credited to Sabrina Tian
+
+- Lone illustrations (PORTAL sculpture, signpost, rubbing and the plant illustrations) sit on a taller grid that runs on below them, about as long as the text beside them on desktop. The grid is stacked from a top, repeating middle pieces and a bottom (Figma: Photo grid Size=Portrait top / middle / bottom, Pattern=1–4; new Illustration component).
+- "Illustration: Sabrina Tian" under each illustration, and Sabrina added to the Credits page.
+- Every grid line is now the same 1px weight (lines used to double up where cells met).
+
 ## 2026-11-29 — Hover highlight on the main menu
 
 - Main menu rows get a soft highlight on hover with a mouse (Menu row State=Hover in Figma).

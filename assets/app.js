@@ -98,11 +98,19 @@
       if (!b.decorative && !b.alt) console.warn('PORTAL: image is missing alt text →', b.src);
       return '<img class="' + cls + '" src="' + esc(b.src) + '" alt="' + esc(alt) + '" loading="lazy">';
     }
-    return '<div class="image__placeholder" role="img" aria-label="Image coming soon: ' + esc(b.placeholder) + '"><span aria-hidden="true">' + esc(b.placeholder) + '</span></div>';
+    return '<div class="image__placeholder' + (cls === 'illustration__img' ? ' illustration__img' : '') + '" role="img" aria-label="Image coming soon: ' + esc(b.placeholder) + '"><span aria-hidden="true">' + esc(b.placeholder) + '</span></div>';
   }
+  function gridName(size, n) { return size + (n > 1 ? '-' + n : ''); }
   function image(b, variant) {
+    // Illustration: Portrait grid behind (top + middle pieces + bottom, see fitIllustrations), credit under the grid
+    if (b.illustration && variant === 'framed') {
+      var n = b.grid || 1, piece = function (part) { return '<span class="photo-grid-piece photo-grid-piece--' + part + ' photo-grid-piece--' + part + '-' + n + '"></span>'; };
+      return '<figure class="illustration" data-grid="' + n + '"><div class="illustration__stack"><span class="photo-grid-stack" aria-hidden="true">' +
+        piece('top') + piece('middle') + piece('bottom') + '</span>' + picture(b, 'illustration__img') + '</div>' +
+        ((b.src && b.credit) || b.caption ? '<figcaption class="caption">' + esc([b.caption, b.src && b.credit].filter(Boolean).join(' ')) + '</figcaption>' : '') + '</figure>';
+    }
     return '<figure class="image' + (variant ? ' image--' + variant : '') + '">' +
-      (variant === 'framed' ? photoGrid(b.grid > 1 ? 'landscape-' + b.grid : 'landscape') : '') + picture(b, 'image__img') +
+      (variant === 'framed' ? photoGrid(gridName('landscape', b.grid)) : '') + picture(b, 'image__img') +
       (b.caption ? '<figcaption class="caption">' + esc(b.caption) + '</figcaption>' : '') + '</figure>';
   }
 
@@ -252,6 +260,39 @@
       list + pageNav({ back: { href: '#/index', title: 'the main menu' } }));
   }
 
+  // ---------- illustration grids: as long as the text beside them ----------
+  // Desktop: add Portrait middle pieces until the grid (plus credit) is about as tall as the text next to it.
+  // Phones (text is underneath, not beside): one middle piece.
+  function fitIllustrations() {
+    var desktop = window.matchMedia('(min-width: 960px)').matches;
+    Array.prototype.forEach.call(main.querySelectorAll('.illustration'), function (fig) {
+      var stack = fig.querySelector('.photo-grid-stack'), n = 1;
+      var media = fig.closest('.media'), grid = media && media.parentNode;
+      if (desktop && grid) {
+        var top = Infinity, bottom = -Infinity;
+        Array.prototype.forEach.call(grid.children, function (el) {
+          if (el === media) return;
+          var r = el.getBoundingClientRect(); top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom);
+        });
+        var others = 0; Array.prototype.forEach.call(media.children, function (el) { if (el !== fig) others += el.offsetHeight + 20; });
+        var cap = fig.querySelector('figcaption'), avail = bottom - top - others - (cap ? cap.offsetHeight + 8 : 0);
+        var w = stack.offsetWidth || 1, rows = avail * 520 / w / 40;        // grid height in 40px rows
+        n = Math.max(0, Math.round((rows - 12) / 4));                       // top 8 rows + bottom 4, middle 4 each
+      }
+      var mids = stack.querySelectorAll('.photo-grid-piece--middle');
+      if (mids.length === n) return;
+      Array.prototype.forEach.call(mids, function (m) { m.remove(); });
+      var bottomPiece = stack.querySelector('.photo-grid-piece--bottom');
+      for (var i = 0; i < n; i++) {
+        var m = document.createElement('span');
+        m.className = 'photo-grid-piece photo-grid-piece--middle photo-grid-piece--middle-' + fig.getAttribute('data-grid');
+        stack.insertBefore(m, bottomPiece);
+      }
+    });
+  }
+  var fitTimer; window.addEventListener('resize', function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitIllustrations, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (DATA) fitIllustrations(); });
+
   // ---------- screen names (for titles) ----------
   function screenName(hash) {
     var r = resolve(hash);
@@ -295,6 +336,7 @@
     // screen and the main menu (the top bar with Kerry's logo shows instead).
     document.body.classList.toggle('no-side', r.view === 'landing' || r.view === 'index');
     renderSide(r.p ? r.p.slug : null);
+    fitIllustrations();
     window.scrollTo(0, 0);
 
     // On every screen change (not first load): move focus to the new heading so

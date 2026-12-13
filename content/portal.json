@@ -13,8 +13,7 @@
       "alt": "Illustration of PORTAL: a long, low deep-purple stone bench that rises into an arch in the middle, like a gateway. Its surface is covered in small white drawings of wild plants. It sits on pale sandy ground under a soft yellow and green sky.",
       "placeholder": "Portal_Sculpture.png",
       "grid": 1,
-      "illustration": true,
-      "credit": "Illustration: Sabrina Tian"
+      "illustration": true
     },
     "about": "PORTAL is a playful granite bench inspired by the historic boundary of Croydon Common. Its form transforms a line on a map into a place to sit, touch, gather and play. Created with pupils from Ark Oval Primary School, its surface celebrates dandelions, daisies, blackberries and buttercups, with sandblasted drawings designed for making rubbings.",
     "button": "Continue to the Interactive Experience"
@@ -26,8 +25,7 @@
       "alt": "Illustration of a signpost with five painted arms in teal, lilac, light blue, navy and pink, pointing different ways, between pink bushes and white wildflowers.",
       "placeholder": "Signpost.png",
       "grid": 2,
-      "illustration": true,
-      "credit": "Illustration: Sabrina Tian"
+      "illustration": true
     },
     "intro": "This is an interactive experience to accompany the PORTAL sculpture. Choose a pathway to learn more about the sculpture, artist, and surrounding nature."
   },
@@ -263,7 +261,6 @@
                   "placeholder": "Dandelion_illustration.png",
                   "grid": 3,
                   "illustration": true,
-                  "credit": "Illustration: Sabrina Tian",
                   "only": "phone"
                 },
                 {
@@ -273,7 +270,6 @@
                   "placeholder": "Dandelion_illustration.png",
                   "grid": 3,
                   "illustration": true,
-                  "credit": "Illustration: Sabrina Tian",
                   "only": "desktop"
                 },
                 {
@@ -333,7 +329,6 @@
                   "placeholder": "Blackberry_illustration.png",
                   "grid": 4,
                   "illustration": true,
-                  "credit": "Illustration: Sabrina Tian",
                   "only": "phone"
                 },
                 {
@@ -343,7 +338,6 @@
                   "placeholder": "Blackberry_illustration.png",
                   "grid": 4,
                   "illustration": true,
-                  "credit": "Illustration: Sabrina Tian",
                   "only": "desktop"
                 },
                 {
@@ -397,7 +391,6 @@
                   "placeholder": "Daisy_illustration.png",
                   "grid": 1,
                   "illustration": true,
-                  "credit": "Illustration: Sabrina Tian",
                   "only": "phone"
                 },
                 {
@@ -407,7 +400,6 @@
                   "placeholder": "Daisy_illustration.png",
                   "grid": 1,
                   "illustration": true,
-                  "credit": "Illustration: Sabrina Tian",
                   "only": "desktop"
                 },
                 {
@@ -488,7 +480,6 @@
                   "placeholder": "Buttercup_illustration.png",
                   "grid": 2,
                   "illustration": true,
-                  "credit": "Illustration: Sabrina Tian",
                   "only": "phone"
                 },
                 {
@@ -498,7 +489,6 @@
                   "placeholder": "Buttercup_illustration.png",
                   "grid": 2,
                   "illustration": true,
-                  "credit": "Illustration: Sabrina Tian",
                   "only": "desktop"
                 },
                 {
@@ -550,8 +540,7 @@
               "alt": "Illustration of a hand rubbing a red crayon over a sheet of paper laid on a motif of a leafy stem, so the leaf shapes appear on the paper.",
               "placeholder": "Rubbing.png",
               "grid": 3,
-              "illustration": true,
-              "credit": "Illustration: Sabrina Tian"
+              "illustration": true
             },
             {
               "type": "heading",
@@ -583,8 +572,7 @@
               "placeholder": "Rubbing.png",
               "alt": "",
               "grid": 4,
-              "illustration": true,
-              "credit": "Illustration: Sabrina Tian"
+              "illustration": true
             },
             {
               "type": "heading",

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 — Lighter plant buttons, no illustration credit lines
+
+- Plant names on the buttons are 22px (new token font-size/2-5xl, between 16 and 28).
+- No "Illustration: Sabrina Tian" line under the illustrations (saves space on phones). Sabrina stays on the Credits screen.
+
 ## 2026-12-13 — Figma comments
 
 - Desktop illustrations: grids stop a little short of the text (always past the pictures).

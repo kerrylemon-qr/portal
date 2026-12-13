@@ -459,8 +459,8 @@ img.illustration__img { outline: var(--shape-line-width) solid var(--photo-grid-
 .side-row__mark { margin-left: auto; }
 .picker-card { position: relative; }
 .picker-card__mark { position: absolute; top: var(--spacing-xs); right: var(--spacing-xs); }
-.picker-card__name--hand {   /* text/handwriting at font-size/3xl */
-  font: var(--text-handwriting-weight) var(--font-size-3xl) / var(--text-handwriting-line-height) var(--text-handwriting-family);
+.picker-card__name--hand {   /* text/handwriting at font-size/2-5xl (22) */
+  font: var(--text-handwriting-weight) var(--font-size-2-5xl) / var(--text-handwriting-line-height) var(--text-handwriting-family);
   letter-spacing: var(--text-handwriting-letter-spacing); text-transform: var(--text-handwriting-case); }
 .hand-quote { margin: var(--spacing-md) 0; padding-left: var(--spacing-lg); border-left: var(--shape-line-width) solid var(--photo-grid-colour); }
 .hand-quote blockquote { margin: 0; }

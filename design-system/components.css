@@ -46,7 +46,7 @@ h1[tabindex="-1"]:focus { outline: none; } /* focus moves here on each screen ch
   padding: max(var(--spacing-md), env(safe-area-inset-top)) var(--spacing-md) var(--spacing-sm);
   background: var(--colour-surface-page); border-bottom: var(--shape-line-width) solid var(--colour-border-rule);
 }
-.top-bar__logo { grid-column: 2; display: block; }
+.top-bar__logo { grid-column: 2; display: block; padding: 11px 0; margin: -11px 0; } /* 44px tall tap target, same layout */
 .top-bar__logo img { height: var(--size-logo-height); width: auto; }
 .top-bar__menu {
   grid-column: 3; justify-self: end; text-decoration: none;
@@ -70,8 +70,9 @@ h1[tabindex="-1"]:focus { outline: none; } /* focus moves here on each screen ch
   font: var(--text-caption-sm-weight) var(--text-caption-sm-size) / var(--text-caption-sm-line-height) var(--text-caption-sm-family);
   color: var(--colour-text-secondary);
 }
+.side-index__menu-link, .credits-link, .credit-item dd a { display: inline-block; align-self: flex-start; padding: 4px 0; margin: -4px 0; } /* at least 24px tall tap targets (WCAG 2.5.8) */
 .side-index__rows { list-style: none; margin: 0; padding: 0; }
-.side-index__credits { display: inline-block; margin-top: var(--spacing-2xl); }
+.side-index__credits { display: inline-block; padding: 4px 0; margin-top: calc(var(--spacing-2xl) - 4px); }
 .side-index__menu-link:hover, .side-index__credits:hover, .credits-link:hover { text-decoration: underline; }
 .side-row {
   display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-md); text-decoration: none;
@@ -191,7 +192,7 @@ ul.list .list-item::before { content: "•"; }
 }
 .resume-card:hover { background: var(--colour-surface-soft); }
 .resume-card__text { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-3xs); }
-.resume-card__lead-in { color: var(--colour-text-secondary); } /* text/handwriting */
+.resume-card__lead-in { color: var(--colour-text-secondary); font: var(--text-body-sm-weight) var(--text-body-sm-size) / var(--text-body-sm-line-height) var(--text-body-sm-family); }
 .resume-card__where {
   font: var(--text-label-eyebrow-weight) var(--text-label-eyebrow-size) / var(--text-label-eyebrow-line-height) var(--text-label-eyebrow-family);
   letter-spacing: var(--text-label-eyebrow-letter-spacing); text-transform: var(--text-label-eyebrow-case);
@@ -244,7 +245,8 @@ ul.list .list-item::before { content: "•"; }
 .illustration { display: flex; flex-direction: column; gap: var(--spacing-xs); }
 .illustration__stack { display: grid; isolation: isolate; }
 .illustration__stack > * { grid-area: 1 / 1; }
-.illustration__img { align-self: start; margin: var(--spacing-2xl) 0 0 var(--spacing-2xl); width: calc(100% - var(--spacing-2xl)); height: auto; }
+.illustration__body { align-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-lg); margin: var(--spacing-2xl) 0 0 var(--spacing-2xl); }
+.illustration__img { width: 100%; height: auto; }
 img.illustration__img { outline: var(--shape-line-width) solid var(--photo-grid-colour); }
 .photo-grid-stack { display: flex; flex-direction: column; z-index: -1; pointer-events: none; }
 .photo-grid-piece {
@@ -361,7 +363,7 @@ img.illustration__img { outline: var(--shape-line-width) solid var(--photo-grid-
   letter-spacing: var(--text-display-sm-letter-spacing);
 }
 .byline { display: flex; flex-direction: column; align-items: flex-start; gap: var(--dimensions-dim-2); }
-.byline__lead { color: var(--colour-text-secondary); } /* text/handwriting */
+.byline__lead { color: var(--colour-text-secondary); font: var(--text-body-lead-weight) var(--text-body-lead-size) / var(--text-body-lead-line-height) var(--text-body-lead-family); }
 .byline__artist { font: var(--text-button-md-weight) var(--text-button-md-size) / var(--text-button-md-line-height) var(--text-button-md-family); }
 .landing__about { display: flex; flex-direction: column; gap: var(--spacing-lg); }
 .about { display: flex; flex-direction: column; gap: var(--spacing-2xs); padding-top: var(--dimensions-dim-14); border-top: var(--shape-line-width) solid var(--colour-border-rule); }
@@ -425,3 +427,32 @@ img.illustration__img { outline: var(--shape-line-width) solid var(--photo-grid-
   .page--menu { gap: var(--spacing-xl); }
   .menu-grid { grid-template-columns: minmax(0, 420fr) minmax(0, 532fr); column-gap: var(--spacing-3xl); align-items: start; }
 }
+
+/* ------------------------------------------------------------------ Handwriting (Tori)
+   Rule: handwriting means a person, not the system. Use it only for
+   1. progress marks ("done!") a visitor earns by exploring,
+   2. other people's words (quotes from pupils, neighbours, Kerry),
+   3. the artist's sign-off at the end of a pathway,
+   4. names written like labels on illustrated cards (e.g. seed-packet plant names).
+   Never for headings, buttons, body text or anything someone must read to get around.
+   It is real text (not images), so screen readers read it like any other text. */
+.hand-mark { font-family: var(--text-handwriting-family); font-weight: var(--text-handwriting-weight); line-height: 1;
+  color: var(--colour-text-accent-teal); display: inline-block; transform: rotate(-6deg); white-space: nowrap;
+  text-transform: none; letter-spacing: 0; }
+.menu-row__mark { font-size: 24px; }
+.side-row__mark { font-size: 19px; margin-left: auto; }
+.picker-card { position: relative; }
+.picker-card__mark { position: absolute; top: var(--spacing-xs); right: var(--spacing-xs); font-size: 24px; transform: rotate(-12deg); }
+.picker-card__name--hand { font-family: var(--text-handwriting-family); font-weight: var(--text-handwriting-weight);
+  font-size: 24px; line-height: 1.1; letter-spacing: 0; text-transform: none; }
+.hand-quote { margin: var(--spacing-md) 0; padding-left: var(--spacing-lg); border-left: 2px solid var(--photo-grid-colour); }
+.hand-quote blockquote { margin: 0; }
+.hand-quote blockquote p { font-family: var(--text-handwriting-family); font-weight: var(--text-handwriting-weight); font-size: 24px; line-height: 1.25; }
+@media (min-width: 960px) { .hand-quote blockquote p { font-size: 28px; } .picker-card__name--hand { font-size: 26px; } }
+.hand-quote figcaption { margin-top: var(--spacing-xs); }
+.hand-signoff { font-family: var(--text-handwriting-family); font-weight: var(--text-handwriting-weight); font-size: 24px; line-height: 1.25;
+  padding-top: var(--spacing-md); border-top: var(--shape-line-width) solid var(--colour-border-rule); }
+.hand-signoff__name { display: block; text-align: right; font-size: 28px; }
+/* content still to come from Kerry or Harry: same dashed red edge as other placeholders */
+.hand--placeholder { outline: var(--shape-line-width) dashed var(--colour-border-placeholder); outline-offset: 6px; color: var(--colour-text-placeholder); }
+.hand--placeholder.hand-quote { border-left-color: var(--colour-border-placeholder); }

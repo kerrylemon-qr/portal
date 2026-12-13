@@ -25,6 +25,11 @@
   var TICK = icon('M2 11.5 6 15.2 14 5.7');
   var NEWTAB = '<span class="sr"> (opens in a new tab)</span>';
   var SEEN = '<span class="sr">, seen</span>';
+  // Handwriting (Tori font): only where something is personal or earned — see design-system/README.md.
+  // Off unless content/portal.json has "handwriting": true, or the address has ?handwriting (preview).
+  var HAND = false;
+  function doneMark(cls) { return '<span class="hand-mark' + (cls ? ' ' + cls : '') + '" aria-hidden="true">done!</span><span class="sr">, explored</span>'; }
+  function placeholderNote(b) { return b.placeholder ? '<span class="sr">Placeholder: </span>' : ''; }
 
   // ---------- explored state (device only) ----------
   var store = {
@@ -74,6 +79,8 @@
 
   // ---------- helpers ----------
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // " · " between words: shown as a dot, said as a pause (some screen readers read "middle dot" aloud)
+  function dots(s) { return esc(s).split(' · ').join('<span aria-hidden="true"> · </span><span class="sr">, </span>'); }
   function escBr(s) { return esc(s).replace(/\n/g, '<br>'); }
   function extLink(url, label, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(url) + '" target="_blank" rel="noopener">' + label + NEWTAB + '</a>'; }
   function photoGrid(size) { return '<span class="photo-grid photo-grid--' + size + '" aria-hidden="true"></span>'; }
@@ -81,9 +88,10 @@
   // Page heading: eyebrow, "Page n of n", title (h1), optional subheading
   function pageHeading(o) {
     return '<header class="page-heading">' +
-      (o.eyebrow ? '<p class="eyebrow"><span class="sr">Pathway: </span>' + esc(o.eyebrow) + '</p>' : '') +
-      (o.count ? '<p class="page-heading__count">' + esc(o.count) + '</p>' : '') +
-      '<h1 class="page-heading__title" tabindex="-1">' + esc(o.title) + '</h1>' +
+      (o.eyebrow ? '<p class="eyebrow"><span class="sr">Pathway: </span>' + dots(o.eyebrow) + '</p>' : '') +
+      // the count is said as part of the h1 (where focus lands), so screen readers hear "…, page 2 of 2"
+      (o.count ? '<p class="page-heading__count" aria-hidden="true">' + esc(o.count) + '</p>' : '') +
+      '<h1 class="page-heading__title" tabindex="-1">' + esc(o.title) + (o.count ? '<span class="sr">, ' + esc(o.count.toLowerCase()) + '</span>' : '') + '</h1>' +
       (o.subheading ? '<p class="page-heading__subheading">' + esc(o.subheading) + '</p>' : '') +
       '</header>';
   }
@@ -106,7 +114,7 @@
     if (b.illustration && variant === 'framed') {
       var n = b.grid || 1, piece = function (part) { return '<span class="photo-grid-piece photo-grid-piece--' + part + ' photo-grid-piece--' + part + '-' + n + '"></span>'; };
       return '<figure class="illustration" data-grid="' + n + '"><div class="illustration__stack"><span class="photo-grid-stack" aria-hidden="true">' +
-        piece('top') + piece('middle') + piece('bottom') + '</span>' + picture(b, 'illustration__img') + '</div>' +
+        piece('top') + piece('middle') + piece('bottom') + '</span><div class="illustration__body">' + picture(b, 'illustration__img') + '</div></div>' +
         ((b.src && b.credit) || b.caption ? '<figcaption class="caption">' + esc([b.caption, b.src && b.credit].filter(Boolean).join(' ')) + '</figcaption>' : '') + '</figure>';
     }
     return '<figure class="image' + (variant ? ' image--' + variant : '') + '">' +
@@ -135,6 +143,11 @@
         return '<figure class="photo-gallery"><div class="photo-gallery__stage">' + photoGrid('tall') + photoGrid('wide') +
           b.photos.slice(0, 4).map(function (ph) { return picture(ph, 'photo-gallery__photo'); }).join('') + '</div>' +
           (b.credit ? '<figcaption class="caption">' + esc(b.credit) + '</figcaption>' : '') + '</figure>';
+      case 'quote':
+        // Someone else's words (a pupil, a neighbour, Kerry): handwriting means "a person said this"
+        if (!HAND) return '';
+        return '<figure class="hand-quote' + (b.placeholder ? ' hand--placeholder' : '') + '"><blockquote><p>' + placeholderNote(b) + esc(b.text) + '</p></blockquote>' +
+          '<figcaption class="caption">' + esc(b.by) + '</figcaption></figure>';
       case 'placeholder': return '<div class="placeholder-content"><p class="placeholder-content__heading">Coming soon</p><p>' + esc(b.text) + '</p></div>';
       case 'table':
         // explicit roles keep table semantics in every browser
@@ -179,6 +192,13 @@
       '</div></nav>';
   }
 
+  // Kerry's sign-off: one handwritten line at the end of a pathway, like the bottom of a postcard
+  function signoff(p) {
+    var so = HAND && p.signoff;
+    if (!so) return '';
+    return '<p class="hand-signoff' + (so.placeholder ? ' hand--placeholder' : '') + '">' + placeholderNote(so) + esc(so.text) + ' <span class="hand-signoff__name">' + esc(so.by || 'Kerry') + '</span></p>';
+  }
+
   // ---------- Side index (desktop, content pages only) ----------
   function renderSide(activeSlug) {
     side.innerHTML =
@@ -187,7 +207,7 @@
       '<a class="side-index__menu-link" href="#/index">Main menu</a></div><ul class="side-index__rows">' +
       DATA.pathways.map(function (p) {
         return '<li><a class="side-row" href="' + pathHref(p) + '"' + (p.slug === activeSlug ? ' aria-current="page"' : '') + '>' +
-          '<span class="side-row__name">' + esc(p.title) + '</span>' + (pathwayDone(p) ? SEEN + TICK : '') + '</a></li>';
+          '<span class="side-row__name">' + esc(p.title) + '</span>' + (pathwayDone(p) ? (HAND ? doneMark('side-row__mark') : SEEN + TICK) : '') + '</a></li>';
       }).join('') + '</ul><a class="side-index__credits" href="#/credits">Credits</a></nav>';
   }
 
@@ -195,9 +215,9 @@
   function landing() {
     var L = DATA.landing, P = DATA.project;
     return '<div class="landing-grid">' +
-      '<div class="landing__intro"><p class="eyebrow">' + esc(P.kind) + ' · ' + esc(P.year) + '</p>' +
+      '<div class="landing__intro"><p class="eyebrow">' + dots(P.kind + ' · ' + P.year) + '</p>' +
       '<h1 class="landing__title" tabindex="-1">' + esc(P.title) + '</h1>' +
-      '<p class="byline"><span class="byline__lead text-handwriting">a new sculpture by</span> <span class="byline__artist">' + esc(P.artist) + '</span></p></div>' +
+      '<p class="byline"><span class="byline__lead">a new sculpture by</span> <span class="byline__artist">' + esc(P.artist) + '</span></p></div>' +
       '<div class="media">' + image(L.illustration, 'framed') + '</div>' +
       '<div class="landing__about"><section class="about" aria-labelledby="about-h"><h2 class="section-heading" id="about-h">' + esc(L.subheading) + '</h2>' +
       '<p class="text-lead">' + esc(L.about) + '</p></section>' + buttonPrimary('#/index', esc(L.button)) + '</div></div>';
@@ -209,17 +229,17 @@
       var r = resolve(last);
       if (r.view === 'page' && !pathwayDone(r.p)) {
         resume = '<a class="resume-card" href="' + last + '"><span class="resume-card__text">' +
-          '<span class="resume-card__lead-in text-handwriting">Pick up where you left off<span class="sr">:</span></span> <span class="resume-card__where">' + esc(r.p.title) + ', ' + esc(r.pg.title) + '</span></span>' + ARROW_RIGHT + '</a>';
+          '<span class="resume-card__lead-in">Pick up where you left off<span class="sr">:</span></span> <span class="resume-card__where">' + esc(r.p.title) + (r.pg.title !== r.p.title ? ', ' + esc(r.pg.title) : '') + '</span></span>' + ARROW_RIGHT + '</a>';
       }
     }
     return '<h1 class="page-heading__title" tabindex="-1">' + esc(M.title) + '</h1>' +
-      '<div class="menu-grid"><div class="media">' + image(M.illustration, 'framed') + '</div><div class="copy">' +
+      '<div class="menu-grid"><div class="media">' + image(M.illustration, 'framed') + '</div><div class="copy">' + resume +
       '<p class="text-lead">' + esc(M.intro) + '</p>' +
       '<nav aria-label="Pathways"><ul class="menu-rows">' + DATA.pathways.map(function (p) {
         return '<li><a class="menu-row" href="' + pathHref(p) + '"><span class="menu-row__name">' + esc(p.title) + '</span>' +
-          (pathwayDone(p) ? '<span class="menu-row__status"><span aria-hidden="true">Seen</span>' + SEEN + TICK + '</span>' : ARROW_RIGHT) + '</a></li>';
+          (pathwayDone(p) ? (HAND ? doneMark('menu-row__mark') : '<span class="menu-row__status"><span aria-hidden="true">Seen</span>' + SEEN + TICK + '</span>') : ARROW_RIGHT) + '</a></li>';
       }).join('') + '</ul></nav>' +
-      '<a class="caption credits-link" href="#/credits">Credits</a>' + resume + '</div></div>';
+      '<a class="caption credits-link" href="#/credits">Credits</a></div></div>';
   }
 
   function picker(p) {
@@ -230,10 +250,10 @@
         ? '<img class="picker-card__illustration" src="' + esc(img.src) + '" alt="" loading="lazy">'
         : '<span class="image__placeholder" aria-hidden="true">' + esc(img.placeholder) + '</span>';
       return '<li><a class="picker-card" href="' + pageHref(s, it.pages[0]) + '">' + pic +
-        '<span class="picker-card__name">' + esc(it.title) + (seqDone(s) ? SEEN + TICK : '') + '</span></a></li>';
+        '<span class="picker-card__name' + (HAND ? ' picker-card__name--hand' : '') + '">' + esc(it.title) + (seqDone(s) && !HAND ? SEEN + TICK : '') + '</span>' + (seqDone(s) && HAND ? doneMark('picker-card__mark') : '') + '</a></li>';
     }).join('') + '</ul></nav>';
     return pageBody(pageHeading({ eyebrow: p.title, title: I.title, subheading: I.subheading }), I.blocks,
-      cards + pageNav({ back: { href: '#/index', title: 'the main menu' } }));
+      cards + signoff(p) + pageNav({ back: { href: '#/index', title: 'the main menu' } }));
   }
 
   function page(r) {
@@ -249,7 +269,7 @@
       title: pg.title, subheading: pg.subheading
     });
     var nav = pageNav({ next: next && { href: pageHref(s, next), title: next.title }, back: back, plant: s.item && !next ? '#/p/' + p.slug : null });
-    return pageBody(heading, pg.blocks, nav, pg.blocks.some(function (b) { return b.type === 'table'; }));
+    return pageBody(heading, pg.blocks, (!next && !s.item ? signoff(p) : '') + nav, pg.blocks.some(function (b) { return b.type === 'table'; }));
   }
 
   function credits() {
@@ -301,7 +321,10 @@
     if (r.view === 'credits') return 'Credits';
     if (r.view === 'picker') return r.p.title;
     var name = r.p.title + (r.seq.item ? ', ' + r.seq.item.title : '');
-    return r.pg.title !== name ? name + ', ' + r.pg.title : name;
+    name = r.pg.title !== name ? name + ', ' + r.pg.title : name;
+    // two pages with the same title (e.g. How to do a Rubbing) still get different tab titles
+    var same = r.seq.pages.filter(function (x) { return x.title === r.pg.title; }).length > 1;
+    return same ? name + ', page ' + (r.idx + 1) + ' of ' + r.seq.pages.length : name;
   }
 
   // ---------- screen history (only used to pick the slide direction) ----------
@@ -312,6 +335,7 @@
 
   // ---------- router ----------
   function route() {
+    if (location.hash === '#main') return;   // the skip link, not a screen
     var here = current(), dir;
     if (trail.length > 1 && trail[trail.length - 2] === here) { dir = 'bwd'; trail.pop(); }
     else if (trail[trail.length - 1] !== here) { dir = 'fwd'; trail.push(here); }
@@ -348,11 +372,19 @@
     first = false;
   }
 
+  // Skip link: jump to the screen's heading without changing the address (the address is the router)
+  var skip = document.querySelector('.skip');
+  if (skip) skip.addEventListener('click', function (e) {
+    e.preventDefault();
+    var h1 = main.querySelector('h1'); (h1 || main).focus();
+  });
+
   fetch('content/portal.json', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
     .then(function (d) {
       // pathways marked "hidden": true are left out everywhere until their content is ready
       d.pathways = d.pathways.filter(function (p) { return !p.hidden; });
-      DATA = d; window.addEventListener('hashchange', route); route(); })
+      DATA = d; HAND = d.handwriting === true || /[?&]handwriting\b/.test(location.search);
+      window.addEventListener('hashchange', route); route(); })
     .catch(function () { main.innerHTML = '<p role="alert">Sorry, the content could not be loaded. Please check your connection and try again.</p>'; });
 })();

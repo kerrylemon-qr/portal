@@ -60,7 +60,7 @@ There are no corner-radius tokens: nothing in this system has rounded corners.
 | `body/md`, `body/lead`, `body/sm`, `body/table` | paragraphs, intros and subheadings, notes, table cells |
 | `label/eyebrow`, `label/nav`, `label/row`, `label/side-row`, `label/table-head`, `label/credit-role`, `label/placeholder` | small capitals labels |
 | `button/md`, `link/md`, `caption/sm` | buttons, text links, captions and photo credits |
-| `handwriting` | Tori, Tori Simpson's handwriting font, loaded from `fonts/tori.woff2` by `components.css`. It's real text, so no alt text is needed. It covers A–Z, a–z, 0–9 and common punctuation (no accented letters or @ # % + = *); anything else falls back to a system handwriting font. |
+| `handwriting` | Tori, Tori Simpson's handwriting font, loaded from `fonts/tori.woff2` by `components.css`. Used only for the four handwriting jobs (classes `hand-mark`, `hand-quote`, `hand-signoff`, `picker-card__name--hand`): progress marks ("done!"), other people's words, the artist's sign-off, and names on illustrated cards. Never for headings, buttons, body text or anything needed to get around. Handwritten text uses `colour/text/accent-teal` (#006f6e), because signpost teal is too light for text (2.5:1). It's real text, so no alt text is needed. It covers A–Z, a–z, 0–9 and common punctuation (no accented letters or @ # % + = *); anything else falls back to a system handwriting font. |
 
 **Changing a token.** Change it in Figma → publish → update `tokens.json` → run `python3 design-system/build.py` → commit `tokens.json` and `tokens.css` together. Never edit `tokens.css` by hand.
 
@@ -79,7 +79,7 @@ Class names match the Figma component names (kebab-case, with `__part` for the l
 | Button/Secondary (None / Back / Home) | `.button-secondary` | Outline, 52px high. |
 | Page nav (Standard / Last page / Plant) | `.page-nav`, `__back-home` | Ends every content page. |
 | Menu row (Default / Seen / Hover) | `.menu-row`, `__name`, `__status` | Main menu. Hover (mouse only): soft highlight running 12px past each side. |
-| Resume card | `.resume-card` | "Pick up where you left off". |
+| Resume card | `.resume-card` | "Pick up where you left off", at the top of the main menu's text column. |
 | Text link | `.text-link` | External links; "(opens in a new tab)" is read out. |
 | Note | `.note` | Small side note with a rule on the left. |
 | Placeholder/Content | `.placeholder-content` | Red: content that hasn't arrived yet. |

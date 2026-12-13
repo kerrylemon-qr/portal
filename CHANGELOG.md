@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-13 — Playful Plants illustrations, accessibility audit, handwriting mockup
+
+- Accessibility fixes from a full audit: the skip link no longer jumps back to the start screen. Kerry's logo, "Main menu", "Credits" and the credit links are bigger tap targets. On multi-page pathways the screen reader hears "page 2 of 2" with the heading. The two How to do a Rubbing pages have different tab titles. The dots in eyebrows are no longer read out.
+- Handwriting mockup (off until approved; preview with ?handwriting): "done!" marks, quotes, Kerry's sign-off and handwritten plant names. New token colour/text/accent-teal.
+
+- Sabrina Tian's illustrations are in: a scene on each plant game page (Dandelion, Blackberry, Daisy, Buttercup), and a plant drawing on each button on the Playful Plants picker. Alt text drafted for approval.
+
+## 2026-12-02 — Handwriting taken off; resume card at the top
+
+- "a new sculpture by" and "Pick up where you left off" are plain text now; the handwriting font isn't used on any screen for the moment (we tried short notes on the grids and took them out again).
+- The "Pick up where you left off" card sits at the top of the main menu's text, and no longer repeats the pathway name when the page has the same title.
+
 ## 2026-11-30 — Kerry and Jenny photos
 
 - Kerry's profile photo (with the B Corp badge) and Jenny Camp's photo replace the red placeholders, with alt text drafted for approval.

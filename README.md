@@ -24,10 +24,14 @@ All styling comes from [`design-system/`](design-system/), the code version of t
 - Pathways can be visited in any order. Seen pages and pathways get a tick. This is stored only in the visitor's browser (localStorage); there are no accounts and no tracking.
 - Layout is responsive. On desktop (≥960px) the pathway index (Side index) stays visible on the left of content pages, and images sit in their own column beside the text.
 - Lone images sit on the teal Photo grid with a thin teal outline, on phones and desktop. Images are never cropped.
-- Kerry's logo is `assets/img/kerry-lemon-logo.png` (transparent PNG made from `WEB logo.jpg`). Handwritten accent words use the Tori font, Tori Simpson's own handwriting font, served as a web font from `design-system/fonts/tori.woff2` (text style `text/handwriting`). Because they're real text, screen readers read them and they grow with the phone's text size.
+- Kerry's logo is `assets/img/kerry-lemon-logo.png` (transparent PNG made from `WEB logo.jpg`). The handwriting font (Tori, Tori Simpson's own) is in the design system (`design-system/fonts/tori.woff2`, text style `text/handwriting`). It is off on the live site; `"handwriting": true` in `portal.json` turns it on, and adding `?handwriting` to the address previews it (see design-system/README.md for where it's used). It has no + @ # % = * or accented letters.
 - **Images live in `assets/img/`** in this repo and are referenced from `portal.json`. Large illustrations are resized to 1600px wide (JPEG, quality 82) so they load quickly on phone data.
 
 ### Content blocks (in `portal.json`)
+
+- `quote` (handwriting only): `{ "type": "quote", "text": "…", "by": "Year 4 pupil, Ark Oval Primary School", "placeholder": true }`. Someone else's words. Hidden while handwriting is off.
+- Pathway `signoff` (handwriting only): `{ "text": "…", "by": "Kerry", "placeholder": true }`. Kerry's one-line note at the end of the pathway.
+- `"placeholder": true` shows the red dashed edge and tells screen readers "Placeholder:", until the real words arrive.
 
 | type | fields | use |
 |---|---|---|
@@ -60,14 +64,21 @@ Blind and partially sighted visitors will use this with a screen reader (VoiceOv
 - **Colour is never the only cue**, and arrows and ticks are hidden from screen readers (their meaning is in the text). The photo grids are decorative and hidden too.
 - External links say "(opens in a new tab)".
 - Motion is switched off for visitors who set "reduce motion" on their phone.
-- Checked with axe-core (WCAG 2.2 AA): no issues on any screen at phone or desktop size (29 Nov 2026, after the design-system rebuild).
+- Tap targets are at least 24px tall (most are 44px), so links are easy to hit on a phone.
+- The skip link jumps to the screen's heading without changing the address (the address is the router).
+- Repeated pages (e.g. the two How to do a Rubbing pages) get different browser-tab titles ("page 1 of 2").
+- " · " in eyebrows is shown as a dot but read as a pause.
+- An animated GIF must stop after 5 seconds or have a pause control, and must not play when "reduce motion" is on (WCAG 2.2.2). Check this when DaisyPickingMotion.gif arrives.
+- **Last full audit: 13 Dec 2026.** axe-core (WCAG 2.2 AA + best practice) on every screen at phone (390px), desktop (1440px) and 320px wide (= 400% zoom), first visit and fully explored, with and without handwriting: no issues. Also checked by script: one h1 per screen, no skipped heading levels, every image has alt, no sideways scrolling at 320px, tap target sizes, keyboard order, visible focus, focus moving to the heading on every screen change, Back, and the skip link. Real VoiceOver/TalkBack can't run here; the accessibility tree they read was checked instead, so a quick check on a real phone is still worth doing.
 
 Pages have a `title` (the h1) and an optional `subheading`.
 
 ### Images waiting for real files and alt text
 In: sculpture illustration (landing), signpost (main menu), rubbing illustration, Kerry's and Jenny's photos, B Corp logo, Kerry's logo, the two Croydon Enclosure maps (Angela Vanegas) and four Ark Oval photos (Emma Brown). Alt text drafted by Claude, waiting for approval.
 
-Still red placeholders, labelled with the expected file name (from the QR CONTENT doc): Dandelion/Blackberry/Daisy/Buttercup_illustration.png, DaisyPickingMotion.gif.
+Also in: Sabrina's four plant game illustrations and the four plant drawings on the Playful Plants buttons.
+
+Still a red placeholder, labelled with the expected file name (from the QR CONTENT doc): DaisyPickingMotion.gif.
 
 ## Publishing
 

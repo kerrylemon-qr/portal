@@ -12,6 +12,7 @@
   --colour-neutral-neutral-700: #333333;
   --colour-neutral-neutral-900: #141414;
   --colour-signpost-teal: #01b5b4;
+  --colour-signpost-teal-dark: #006f6e;
   --colour-signpost-lilac: #a27bca;
   --colour-signpost-sky: #a4dcff;
   --colour-signpost-navy: #01008c;
@@ -66,6 +67,7 @@
   --colour-text-lead: var(--colour-neutral-neutral-700);
   --colour-text-inverse: var(--colour-neutral-neutral-0);
   --colour-text-placeholder: var(--colour-red-red-600);
+  --colour-text-accent-teal: var(--colour-signpost-teal-dark);
   --colour-surface-page: var(--colour-neutral-neutral-0);
   --colour-surface-soft: var(--colour-neutral-neutral-50);
   --colour-surface-inverse: var(--colour-neutral-neutral-900);

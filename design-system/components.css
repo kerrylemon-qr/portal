@@ -239,13 +239,15 @@ ul.list .list-item::before { content: "•"; }
    top + n x middle + bottom. app.js picks n so the grid runs about as long as the text beside it on desktop
    (n = 1 on phones). Never cropped. */
 .illustration { display: flex; flex-direction: column; gap: var(--spacing-xs); }
+/* phones: a little more room between an illustration and the text under it (spacing/2xl in all) */
+@media (max-width: 959.98px) { .illustration { margin-bottom: calc(var(--spacing-2xl) - var(--spacing-lg)); } }
 .illustration__stack { display: grid; isolation: isolate; }
 .illustration__stack > * { grid-area: 1 / 1; }
 .illustration__body { align-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-lg); margin: var(--spacing-2xl) 0 0 var(--spacing-2xl); }
 .illustration__img { width: 100%; height: auto; }
 img.illustration__img { outline: var(--shape-line-width) solid var(--photo-grid-colour); }
 /* a second, smaller picture on the same grid (the plant drawing under its game scene) */
-.illustration__img--under { width: 45%; background: var(--colour-surface-page); }
+.illustration__img--under { width: 45%; align-self: flex-end; background: var(--colour-surface-page); } /* right edge lines up with the scene */
 /* Phones: the Landscape grid sits behind the picture, peeking out top and left (same as a framed image) */
 .illustration__phone-grid { top: 0; left: 0; width: 100%; }
 .illustration__stack { position: relative; }

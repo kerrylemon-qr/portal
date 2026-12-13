@@ -305,10 +305,10 @@
         var others = 0; Array.prototype.forEach.call(media.children, function (el) { if (el !== fig) others += el.offsetHeight + 20; });
         var cap = fig.querySelector('figcaption'), avail = bottom - top - others - (cap ? cap.offsetHeight + 8 : 0);
         var w = stack.offsetWidth || 1, rows = avail * 520 / w / 40;        // grid height in 40px rows
-        n = Math.max(0, Math.round((rows - 12) / 4));                       // top 8 rows + bottom 4, middle 4 each
-        // and never shorter than the pictures on it (scene + drawing): body + its inset + one row below
+        n = Math.max(0, Math.round((rows - 12) / 4) - 1);                   // top 8 rows + bottom 4, middle 4 each; a little shorter than the text
+        // but never shorter than the pictures on it (scene + drawing): the body plus its inset
         var body = fig.querySelector('.illustration__body');
-        var need = (body.offsetHeight + 2 * parseFloat(getComputedStyle(body).marginTop)) * 520 / w / 40;
+        var need = (body.offsetHeight + parseFloat(getComputedStyle(body).marginTop)) * 520 / w / 40;
         n = Math.max(n, Math.ceil((need - 12) / 4));
       }
       var mids = stack.querySelectorAll('.photo-grid-piece--middle');

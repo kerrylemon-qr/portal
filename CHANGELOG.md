@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 — Figma comments
+
+- Desktop illustrations: grids stop a little short of the text (always past the pictures).
+- Plant drawings line up with the right edge of the scene.
+- Phones: 24px between an illustration (and its credit) and the text.
+
 ## 2026-12-13 — Shorter phone scroll, plant pages on desktop, system tidy
 
 - Phones: illustrations sit on a Landscape grid that hugs the picture (about 180px shorter per page). Kerry's and Jenny's portraits are at most 280 wide. The Ark Oval gallery is packed tighter on the Small grid (same photo sizes).

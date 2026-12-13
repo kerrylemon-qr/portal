@@ -270,7 +270,8 @@
                   "placeholder": "Dandelion_illustration.png",
                   "grid": 3,
                   "illustration": true,
-                  "only": "desktop"
+                  "only": "desktop",
+                  "layout": "a"
                 },
                 {
                   "type": "image",
@@ -338,7 +339,8 @@
                   "placeholder": "Blackberry_illustration.png",
                   "grid": 4,
                   "illustration": true,
-                  "only": "desktop"
+                  "only": "desktop",
+                  "layout": "b"
                 },
                 {
                   "type": "image",
@@ -400,7 +402,8 @@
                   "placeholder": "Daisy_illustration.png",
                   "grid": 1,
                   "illustration": true,
-                  "only": "desktop"
+                  "only": "desktop",
+                  "layout": "c"
                 },
                 {
                   "type": "image",
@@ -489,7 +492,8 @@
                   "placeholder": "Buttercup_illustration.png",
                   "grid": 2,
                   "illustration": true,
-                  "only": "desktop"
+                  "only": "desktop",
+                  "layout": "d"
                 },
                 {
                   "type": "image",

@@ -118,7 +118,7 @@
       // phones: a Landscape grid that hugs the picture (keeps the scroll short); desktop: the Portrait stack
       return '<figure class="illustration' + onlyCls(b) + '" data-grid="' + n + '"><div class="illustration__stack">' +
         '<span class="photo-grid photo-grid--' + gridName('landscape', n) + ' illustration__phone-grid" aria-hidden="true"></span>' +
-        '<span class="photo-grid-stack" aria-hidden="true">' + piece('top') + piece('middle') + piece('bottom') + '</span><div class="illustration__body">' + picture(b, 'illustration__img') +
+        '<span class="photo-grid-stack" aria-hidden="true">' + piece('top') + piece('middle') + piece('bottom') + '</span><div class="illustration__body' + (b.layout ? ' illustration__body--collage illustration__body--' + b.layout : '') + '">' + picture(b, 'illustration__img') +
         (b.under || []).map(function (u) { return picture(u, 'illustration__img illustration__img--under'); }).join('') + '</div></div>' +
         ((b.src && b.credit) || b.caption ? '<figcaption class="caption">' + esc([b.caption, b.src && b.credit].filter(Boolean).join(' ')) + '</figcaption>' : '') + '</figure>';
     }

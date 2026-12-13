@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 — Plant page collages
+
+- Desktop plant pages: the game scene and the plant drawing are scattered differently on each page (one above the other, pushed to different sides, not overlapping), on the full-length grid.
+
 ## 2026-12-13 — Lighter plant buttons, no illustration credit lines
 
 - Plant names on the buttons are 22px (new token font-size/2-5xl, between 16 and 28).

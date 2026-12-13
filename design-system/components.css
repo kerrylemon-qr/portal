@@ -248,6 +248,23 @@ ul.list .list-item::before { content: "•"; }
 img.illustration__img { outline: var(--shape-line-width) solid var(--photo-grid-colour); }
 /* a second, smaller picture on the same grid (the plant drawing under its game scene) */
 .illustration__img--under { width: 45%; align-self: flex-end; background: var(--colour-surface-page); } /* right edge lines up with the scene */
+/* Scattered layouts (in the spirit of the Ark Oval gallery, without overlapping): the scene and the plant drawing sit
+   one above the other with a spacing/lg gap, each pushed to a different side on each page. "layout": "a"–"d" in
+   portal.json. Positions are fractions of the Figma frames (pictures 416 wide): left and width of the width, top of the height. */
+.illustration__body--collage { display: block; position: relative; width: calc(100% - var(--spacing-2xl)); }
+.illustration__body--collage > .illustration__img { position: absolute; height: auto; }
+.illustration__body--a { aspect-ratio: 416 / 440; }      /* scene right, drawing below left */
+.illustration__body--a > :first-child { left: 18%; top: 0; width: 82%; }
+.illustration__body--a > .illustration__img--under { left: 0; top: 55.32%; width: 40%; }
+.illustration__body--b { aspect-ratio: 416 / 411; }      /* drawing above left, scene below right */
+.illustration__body--b > :first-child { left: 18%; top: 44.77%; width: 82%; }
+.illustration__body--b > .illustration__img--under { left: 4%; top: 0; width: 36%; }
+.illustration__body--c { aspect-ratio: 416 / 399; }      /* scene left, drawing below right */
+.illustration__body--c > :first-child { left: 0; top: 0; width: 82%; }
+.illustration__body--c > .illustration__img--under { left: 56%; top: 61.15%; width: 38%; }
+.illustration__body--d { aspect-ratio: 416 / 425; }      /* drawing above right, scene below left */
+.illustration__body--d > :first-child { left: 0; top: 46.59%; width: 82%; }
+.illustration__body--d > .illustration__img--under { left: 58%; top: 0; width: 40%; }
 /* Phones: the Landscape grid sits behind the picture, peeking out top and left (same as a framed image) */
 .illustration__phone-grid { top: 0; left: 0; width: 100%; }
 .illustration__stack { position: relative; }

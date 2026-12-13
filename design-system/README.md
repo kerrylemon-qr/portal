@@ -48,7 +48,7 @@ The CSS name is the Figma **code syntax** (variable → Edit → Code syntax →
 | Size | `--size-button-height` 52 · `-logo-height` 22 · `-logo-height-desktop` 32 · `-portrait-badge` 92 · `-icon` 16 · `-list-number` 22 · `-portrait-max-phone` 280 |
 | Shape | `--shape-line-width` 1 · `-grid-line-width` 0.5 · `-focus-width` 3 |
 | Motion | `--motion-slide-distance` 36 · `-rise-distance` 14 |
-| Font family | `font-family/base` League Spartan · `font-family/handwriting` Tori · `font-family/hand-text` (Figma only, see §2) |
+| Font family | `font-family/base` League Spartan · `font-family/handwriting` Tori · `font-family/hand-text` → handwriting (Figma, see §2) |
 
 - There are no corner-radius tokens: nothing has rounded corners.
 - **Breakpoints.** Desktop starts at `layout/breakpoint-desktop` (960). CSS media queries can't read tokens, so `components.css` writes 960px (and 959.98px) there. Change both together. One narrow-phone rule (`max-width: 380px`) hides the page name on the Next button.
@@ -81,7 +81,7 @@ Handwriting means **a person, not the system**. It is used for exactly three thi
 - Never for headings, buttons, body text or anything someone needs to get around.
 - It's real text, not images, so screen readers read it and no alt text is needed.
 - Tori covers A–Z, a–z, 0–9 and common punctuation. It has no accented letters, no em dash and none of @ # % + = *.
-- **In Figma**, every handwritten layer's font is bound to one variable, `font-family/hand-text`. Change that one value to Tori and every handwritten layer switches. It's set to League Spartan only because Claude can't load Tori where Figma runs its scripts.
+- **In Figma**, every handwritten layer's font is bound to one variable, `font-family/hand-text`, which points at `font-family/handwriting` (Tori). Change that one value to switch every handwritten layer. Tori has to be installed on the computer viewing the file.
 
 ## 3. Components
 

@@ -265,20 +265,12 @@
                 },
                 {
                   "type": "image",
-                  "src": "assets/img/kl-pp-dandelion-scene.jpg",
-                  "alt": "Illustration of a child with curly pink hair blowing the seeds off a dandelion clock.",
+                  "src": "assets/img/kl-pp-dandelion-desktop.jpg",
+                  "alt": "Illustration of a child with curly pink hair blowing the seeds off a dandelion clock, the seeds floating away.",
                   "placeholder": "Dandelion_illustration.png",
                   "grid": 3,
                   "illustration": true,
-                  "only": "desktop",
-                  "layout": "a"
-                },
-                {
-                  "type": "image",
-                  "only": "desktop",
-                  "src": "assets/img/kl-pp-dandelion-drawing.jpg",
-                  "alt": "Drawing of two dandelions on their stems.",
-                  "under": true
+                  "only": "desktop"
                 },
                 {
                   "type": "text",
@@ -305,7 +297,8 @@
                   "type": "text",
                   "text": "This time guessing game originated from a time when shepherds used the opening and closing of dandelion flowers as a way to tell the time of day. The first mention of this time guessing game is from a 1876 childrens periodical called “Aunt Judy’s Magazine”."
                 }
-              ]
+              ],
+              "wideMedia": true
             }
           ]
         },
@@ -334,20 +327,12 @@
                 },
                 {
                   "type": "image",
-                  "src": "assets/img/kl-pp-blackberry-scene.jpg",
-                  "alt": "Illustration of a grinning child with berry juice round their mouth, holding a bunch of blackberries under a bramble.",
+                  "src": "assets/img/kl-pp-blackberry-desktop.jpg",
+                  "alt": "Illustration of a smiling child with a pink bob and berry juice around their mouth, holding blackberries under a bramble.",
                   "placeholder": "Blackberry_illustration.png",
                   "grid": 4,
                   "illustration": true,
-                  "only": "desktop",
-                  "layout": "b"
-                },
-                {
-                  "type": "image",
-                  "only": "desktop",
-                  "src": "assets/img/kl-pp-blackberry-drawing.jpg",
-                  "alt": "Drawing of blackberries on a leafy stem.",
-                  "under": true
+                  "only": "desktop"
                 },
                 {
                   "type": "text",
@@ -368,7 +353,8 @@
                   "type": "text",
                   "text": "*BONUS: Let everyone else guess if your blackberry is sweet or sour as you eat it. If they’re right they get +1 point, but if they’re wrong they get -1 points! Is it a risk you’re willing to take?"
                 }
-              ]
+              ],
+              "wideMedia": true
             }
           ]
         },
@@ -397,20 +383,12 @@
                 },
                 {
                   "type": "image",
-                  "src": "assets/img/kl-pp-daisy-scene.jpg",
-                  "alt": "Illustration of the two daisy games: for game 1, hands pull petals off a daisy, “he loves me, he loves me not”; for game 2, a hand holds a daisy beside a short daisy chain.",
+                  "src": "assets/img/kl-pp-daisy-desktop.jpg",
+                  "alt": "Illustration of two daisy games: hands pulling petals off a daisy, with the words “He loves me” and “He loves me not” (Game 1), and a hand joining daisies into a chain (Game 2).",
                   "placeholder": "Daisy_illustration.png",
                   "grid": 1,
                   "illustration": true,
-                  "only": "desktop",
-                  "layout": "c"
-                },
-                {
-                  "type": "image",
-                  "only": "desktop",
-                  "src": "assets/img/kl-pp-daisy-drawing.jpg",
-                  "alt": "Drawing of a daisy flower with pink-tipped petals.",
-                  "under": true
+                  "only": "desktop"
                 },
                 {
                   "type": "text",
@@ -458,7 +436,8 @@
                     "Keep going till you either run out of daisies or your chain is as long as you want!"
                   ]
                 }
-              ]
+              ],
+              "wideMedia": true
             }
           ]
         },
@@ -487,20 +466,12 @@
                 },
                 {
                   "type": "image",
-                  "src": "assets/img/kl-pp-buttercup-scene.jpg",
-                  "alt": "Illustration of a smiling child with long pink hair holding a buttercup under their chin and saying “I love butter”.",
+                  "src": "assets/img/kl-pp-buttercup-desktop.jpg",
+                  "alt": "Illustration of a smiling girl with long pink hair holding a buttercup under her chin, with a speech bubble saying “I love butter”.",
                   "placeholder": "Buttercup_illustration.png",
                   "grid": 2,
                   "illustration": true,
-                  "only": "desktop",
-                  "layout": "d"
-                },
-                {
-                  "type": "image",
-                  "only": "desktop",
-                  "src": "assets/img/kl-pp-buttercup-drawing.jpg",
-                  "alt": "Drawing of buttercup flowers with their leaves.",
-                  "under": true
+                  "only": "desktop"
                 },
                 {
                   "type": "text",
@@ -522,7 +493,8 @@
                   "type": "text",
                   "text": "This game originates from a dairy folklore that cattle who ate buttercups produced better butter. This is likely people linking the colour of butter to the colour of the flowers. Unfortunately in reality, buttercups are mildly toxic to cattle so they avoid them."
                 }
-              ]
+              ],
+              "wideMedia": true
             }
           ]
         }

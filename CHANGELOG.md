@@ -1,5 +1,12 @@
 # Changelog
 
+
+## 2026-12-13 — Playful Plants: bigger cropped pictures on desktop
+
+- Desktop plant pages now show one cropped picture per plant (new files kl-pp-<plant>-desktop.jpg, from Sabrina's -2 versions) in a wider picture column (560 | 440, new class `.page-grid--media-wide`, set with `"wideMedia": true` on the page), so the words in the pictures are easier to read. They replace the scene + drawing collage on desktop.
+- Phones keep their own pictures (kl-pp-<plant>.jpg), unchanged.
+- Alt text drafted for the four new pictures, for Tori/Kerry to approve.
+- Removed the unused desktop scene and drawing files.
 ## 2026-12-13 — Plant page collages
 
 - Desktop plant pages: the game scene full width, the plant drawing above or below it in a different place on each page (Dandelion below right, Blackberry above left, Daisy below centre, Buttercup above right; Dandelion and Daisy larger), on the full-length grid.

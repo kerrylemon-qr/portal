@@ -186,10 +186,11 @@
       return block(b, first ? 'framed' : 'inset');
     }).join('') + '</div>';
   }
-  function pageBody(heading, blocks, after, wide) {
+  // wideMedia: a wider picture column on desktop (the Playful Plants pages, whose pictures have words in them)
+  function pageBody(heading, blocks, after, wide, wideMedia) {
     var media = blocks.filter(isMedia);
     var copy = '<div class="copy stack">' + blocks.filter(function (b) { return !isMedia(b); }).map(function (b) { return block(b); }).join('') + (after || '') + '</div>';
-    return '<div class="page-grid' + (media.length ? ' page-grid--media' : '') + (wide ? ' page-grid--wide' : '') + '">' +
+    return '<div class="page-grid' + (media.length ? ' page-grid--media' : '') + (wide ? ' page-grid--wide' : '') + (media.length && wideMedia ? ' page-grid--media-wide' : '') + '">' +
       heading + (media.length ? mediaColumn(media) : '') + copy + '</div>';
   }
 
@@ -276,7 +277,7 @@
       title: pg.title, subheading: pg.subheading
     });
     var nav = pageNav({ next: next && { href: pageHref(s, next), title: next.title }, back: back, plant: s.item && !next ? '#/p/' + p.slug : null });
-    return pageBody(heading, pg.blocks, nav, pg.blocks.some(function (b) { return b.type === 'table'; }));
+    return pageBody(heading, pg.blocks, nav, pg.blocks.some(function (b) { return b.type === 'table'; }), pg.wideMedia);
   }
 
   function credits() {

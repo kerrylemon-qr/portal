@@ -441,6 +441,8 @@ img.illustration__img { outline: var(--shape-line-width) solid var(--photo-grid-
     grid-template-areas: "media heading" "media copy"; grid-template-rows: auto 1fr; align-items: start;
   }
   .page-grid--media > .media { grid-area: media; }
+  /* Page template, Media=Wide: a bigger picture column (560 | 440) for pictures with words in them, e.g. Playful Plants */
+  .page-grid--media-wide { grid-template-columns: minmax(0, 560fr) minmax(0, 440fr); }
   .page-grid--media > .page-heading { grid-area: heading; }
   .page-grid--media > .copy { grid-area: copy; }
 

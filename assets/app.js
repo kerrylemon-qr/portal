@@ -333,6 +333,23 @@
   var first = true;
   function current() { var h = location.hash.replace(/^#\/?/, ''); return h ? '#/' + h : '#/'; }
 
+  // ---------- analytics ----------
+  // Tells Google Tag Manager about every screen (first load included) as a
+  // "virtual_page_view", with the screen's own address and title, so each
+  // screen is its own page in Google Analytics: #/p/plants/2 is sent as
+  // <site>/p/plants/2. Sends nothing visible; no effect on layout.
+  function trackScreen(here) {
+    var base = location.origin + location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
+    var path = here.replace(/^#/, '');            // '#/' -> '/', '#/credits' -> '/credits'
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'virtual_page_view',
+      page_location: base + path + location.search,
+      page_path: path,
+      page_title: document.title
+    });
+  }
+
   // ---------- router ----------
   function route() {
     if (location.hash === '#main') return;   // the skip link, not a screen
@@ -356,6 +373,7 @@
     if (menuLink) menuLink.hidden = r.view === 'landing' || r.view === 'index';
 
     document.title = title + ' · Kerry Lemon';
+    trackScreen(here);
     // The desktop side index repeats the main menu, so it is hidden on the landing
     // screen and the main menu (the top bar with Kerry's logo shows instead).
     document.body.classList.toggle('no-side', r.view === 'landing' || r.view === 'index');

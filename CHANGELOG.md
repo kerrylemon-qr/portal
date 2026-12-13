@@ -2,7 +2,7 @@
 
 ## 2026-12-13 — Plant page collages
 
-- Desktop plant pages: the game scene and the plant drawing are scattered differently on each page (one above the other, pushed to different sides, not overlapping), on the full-length grid.
+- Desktop plant pages: the game scene full width, the plant drawing above or below it in a different place on each page (Dandelion below right, Blackberry above left, Daisy below centre, Buttercup above right; Dandelion and Daisy larger), on the full-length grid.
 
 ## 2026-12-13 — Lighter plant buttons, no illustration credit lines
 

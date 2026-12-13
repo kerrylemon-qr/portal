@@ -26,8 +26,8 @@
   var NEWTAB = '<span class="sr"> (opens in a new tab)</span>';
   var SEEN = '<span class="sr">, seen</span>';
   // Handwriting (Tori font): only where something is personal or earned — see design-system/README.md.
-  // Off unless content/portal.json has "handwriting": true, or the address has ?handwriting (preview).
-  var HAND = false;
+  // On when content/portal.json has "handwriting": true (or the address has ?handwriting).
+  var HAND = false, PREVIEW = /[?&]preview\b/.test(location.search);
   function doneMark(cls) { return '<span class="hand-mark' + (cls ? ' ' + cls : '') + '" aria-hidden="true">done!</span><span class="sr">, explored</span>'; }
   function placeholderNote(b) { return b.placeholder ? '<span class="sr">Placeholder: </span>' : ''; }
 
@@ -108,16 +108,21 @@
     }
     return '<div class="image__placeholder' + (cls === 'illustration__img' ? ' illustration__img' : '') + '" role="img" aria-label="Image coming soon: ' + esc(b.placeholder) + '"><span aria-hidden="true">' + esc(b.placeholder) + '</span></div>';
   }
+  // "only": "phone" | "desktop" shows a block at one size only (hidden blocks are hidden from screen readers too)
+  function onlyCls(b) { return b.only ? ' only-' + b.only : ''; }
   function gridName(size, n) { return size + (n > 1 ? '-' + n : ''); }
   function image(b, variant) {
     // Illustration: Portrait grid behind (top + middle pieces + bottom, see fitIllustrations), credit under the grid
     if (b.illustration && variant === 'framed') {
       var n = b.grid || 1, piece = function (part) { return '<span class="photo-grid-piece photo-grid-piece--' + part + ' photo-grid-piece--' + part + '-' + n + '"></span>'; };
-      return '<figure class="illustration" data-grid="' + n + '"><div class="illustration__stack"><span class="photo-grid-stack" aria-hidden="true">' +
-        piece('top') + piece('middle') + piece('bottom') + '</span><div class="illustration__body">' + picture(b, 'illustration__img') + '</div></div>' +
+      // phones: a Landscape grid that hugs the picture (keeps the scroll short); desktop: the Portrait stack
+      return '<figure class="illustration' + onlyCls(b) + '" data-grid="' + n + '"><div class="illustration__stack">' +
+        '<span class="photo-grid photo-grid--' + gridName('landscape', n) + ' illustration__phone-grid" aria-hidden="true"></span>' +
+        '<span class="photo-grid-stack" aria-hidden="true">' + piece('top') + piece('middle') + piece('bottom') + '</span><div class="illustration__body">' + picture(b, 'illustration__img') +
+        (b.under || []).map(function (u) { return picture(u, 'illustration__img illustration__img--under'); }).join('') + '</div></div>' +
         ((b.src && b.credit) || b.caption ? '<figcaption class="caption">' + esc([b.caption, b.src && b.credit].filter(Boolean).join(' ')) + '</figcaption>' : '') + '</figure>';
     }
-    return '<figure class="image' + (variant ? ' image--' + variant : '') + '">' +
+    return '<figure class="image' + (variant ? ' image--' + variant : '') + (b.portrait ? ' image--portrait' : '') + onlyCls(b) + '">' +
       (variant === 'framed' ? photoGrid(gridName('landscape', b.grid)) : '') + picture(b, 'image__img') +
       (b.caption ? '<figcaption class="caption">' + esc(b.caption) + '</figcaption>' : '') + '</figure>';
   }
@@ -139,13 +144,14 @@
           '<div class="profile__portrait">' + picture(b.photo, 'profile__img') + '</div>' +
           '<div class="profile__badge">' + picture(b.badge, 'profile__badge-img') + '</div></div>';
       case 'photos':
-        // Photo gallery (layout A): up to four photos scattered over the photo grid, then the credit
-        return '<figure class="photo-gallery"><div class="photo-gallery__stage">' + photoGrid('tall') + photoGrid('wide') +
+        // Photo gallery (layout A): up to four photos scattered over the photo grid (Small on phones, Wide on desktop), then the credit
+        return '<figure class="photo-gallery"><div class="photo-gallery__stage">' + photoGrid('small') + photoGrid('wide') +
           b.photos.slice(0, 4).map(function (ph) { return picture(ph, 'photo-gallery__photo'); }).join('') + '</div>' +
           (b.credit ? '<figcaption class="caption">' + esc(b.credit) + '</figcaption>' : '') + '</figure>';
       case 'quote':
         // Someone else's words (a pupil, a neighbour, Kerry): handwriting means "a person said this"
-        if (!HAND) return '';
+        // a quote still waiting for its words only shows in preview (?preview), never on the live site
+        if (!HAND || (b.placeholder && !PREVIEW)) return '';
         return '<figure class="hand-quote' + (b.placeholder ? ' hand--placeholder' : '') + '"><blockquote><p>' + placeholderNote(b) + esc(b.text) + '</p></blockquote>' +
           '<figcaption class="caption">' + esc(b.by) + '</figcaption></figure>';
       case 'placeholder': return '<div class="placeholder-content"><p class="placeholder-content__heading">Coming soon</p><p>' + esc(b.text) + '</p></div>';
@@ -164,11 +170,20 @@
   // the first lone image there gets the photo grid (framed); later images line up with it (inset).
   function isMedia(b) { return b.type === 'image' || b.type === 'profile' || b.type === 'photos'; }
   function mediaColumn(blocks) {
-    var framed = false;
+    // an image with "under": true sits inside the illustration before it, so one grid runs behind both
+    blocks = blocks.reduce(function (out, b) {
+      var prev = out[out.length - 1];
+      if (b.under && prev && prev.illustration) { prev = Object.assign({}, prev, { under: (prev.under || []).concat([b]) }); out[out.length - 1] = prev; }
+      else out.push(b);
+      return out;
+    }, []);
+    var framed = { phone: false, desktop: false };
     return '<div class="media">' + blocks.map(function (b) {
       if (b.type !== 'image') return block(b);
-      var v = framed ? 'inset' : 'framed'; framed = true;
-      return block(b, v);
+      var sizes = b.only ? [b.only] : ['phone', 'desktop'];
+      var first = sizes.some(function (z) { return !framed[z]; });
+      sizes.forEach(function (z) { framed[z] = true; });
+      return block(b, first ? 'framed' : 'inset');
     }).join('') + '</div>';
   }
   function pageBody(heading, blocks, after, wide) {
@@ -190,13 +205,6 @@
       (o.back ? '<a class="button-secondary" href="' + o.back.href + '"><span class="button__content">' + ARROW_LEFT + '<span>Back<span class="sr"> to ' + esc(o.back.title) + '</span></span></span></a>' : '') +
       '<a class="button-secondary" href="#/index"><span class="button__content">' + HOME + '<span>Home<span class="sr">: main menu</span></span></span></a>' +
       '</div></nav>';
-  }
-
-  // Kerry's sign-off: one handwritten line at the end of a pathway, like the bottom of a postcard
-  function signoff(p) {
-    var so = HAND && p.signoff;
-    if (!so) return '';
-    return '<p class="hand-signoff' + (so.placeholder ? ' hand--placeholder' : '') + '">' + placeholderNote(so) + esc(so.text) + ' <span class="hand-signoff__name">' + esc(so.by || 'Kerry') + '</span></p>';
   }
 
   // ---------- Side index (desktop, content pages only) ----------
@@ -232,8 +240,7 @@
           '<span class="resume-card__lead-in">Pick up where you left off<span class="sr">:</span></span> <span class="resume-card__where">' + esc(r.p.title) + (r.pg.title !== r.p.title ? ', ' + esc(r.pg.title) : '') + '</span></span>' + ARROW_RIGHT + '</a>';
       }
     }
-    return '<h1 class="page-heading__title" tabindex="-1">' + esc(M.title) + '</h1>' +
-      '<div class="menu-grid"><div class="media">' + image(M.illustration, 'framed') + '</div><div class="copy">' + resume +
+    return '<div class="menu-grid"><h1 class="page-heading__title menu-grid__title" tabindex="-1">' + esc(M.title) + '</h1><div class="media">' + image(M.illustration, 'framed') + '</div><div class="copy">' + resume +
       '<p class="text-lead">' + esc(M.intro) + '</p>' +
       '<nav aria-label="Pathways"><ul class="menu-rows">' + DATA.pathways.map(function (p) {
         return '<li><a class="menu-row" href="' + pathHref(p) + '"><span class="menu-row__name">' + esc(p.title) + '</span>' +
@@ -253,7 +260,7 @@
         '<span class="picker-card__name' + (HAND ? ' picker-card__name--hand' : '') + '">' + esc(it.title) + (seqDone(s) && !HAND ? SEEN + TICK : '') + '</span>' + (seqDone(s) && HAND ? doneMark('picker-card__mark') : '') + '</a></li>';
     }).join('') + '</ul></nav>';
     return pageBody(pageHeading({ eyebrow: p.title, title: I.title, subheading: I.subheading }), I.blocks,
-      cards + signoff(p) + pageNav({ back: { href: '#/index', title: 'the main menu' } }));
+      cards + pageNav({ back: { href: '#/index', title: 'the main menu' } }));
   }
 
   function page(r) {
@@ -269,7 +276,7 @@
       title: pg.title, subheading: pg.subheading
     });
     var nav = pageNav({ next: next && { href: pageHref(s, next), title: next.title }, back: back, plant: s.item && !next ? '#/p/' + p.slug : null });
-    return pageBody(heading, pg.blocks, (!next && !s.item ? signoff(p) : '') + nav, pg.blocks.some(function (b) { return b.type === 'table'; }));
+    return pageBody(heading, pg.blocks, nav, pg.blocks.some(function (b) { return b.type === 'table'; }));
   }
 
   function credits() {
@@ -282,11 +289,12 @@
 
   // ---------- illustration grids: as long as the text beside them ----------
   // Desktop: add Portrait middle pieces until the grid (plus credit) is about as tall as the text next to it.
-  // Phones (text is underneath, not beside): one middle piece.
+  // Phones: the Portrait stack isn't used (a Landscape grid hugs the picture instead).
   function fitIllustrations() {
     var desktop = window.matchMedia('(min-width: 960px)').matches;
     Array.prototype.forEach.call(main.querySelectorAll('.illustration'), function (fig) {
-      var stack = fig.querySelector('.photo-grid-stack'), n = 1;
+      if (!fig.offsetParent) return;                                       // hidden at this size
+      var stack = fig.querySelector('.photo-grid-stack'), n = 0;
       var media = fig.closest('.media'), grid = media && media.parentNode;
       if (desktop && grid) {
         var top = Infinity, bottom = -Infinity;
@@ -298,6 +306,10 @@
         var cap = fig.querySelector('figcaption'), avail = bottom - top - others - (cap ? cap.offsetHeight + 8 : 0);
         var w = stack.offsetWidth || 1, rows = avail * 520 / w / 40;        // grid height in 40px rows
         n = Math.max(0, Math.round((rows - 12) / 4));                       // top 8 rows + bottom 4, middle 4 each
+        // and never shorter than the pictures on it (scene + drawing): body + its inset + one row below
+        var body = fig.querySelector('.illustration__body');
+        var need = (body.offsetHeight + 2 * parseFloat(getComputedStyle(body).marginTop)) * 520 / w / 40;
+        n = Math.max(n, Math.ceil((need - 12) / 4));
       }
       var mids = stack.querySelectorAll('.photo-grid-piece--middle');
       if (mids.length === n) return;
@@ -310,7 +322,9 @@
       }
     });
   }
-  var fitTimer; window.addEventListener('resize', function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitIllustrations, 120); });
+  var fitTimer; function refit() { clearTimeout(fitTimer); fitTimer = setTimeout(fitIllustrations, 120); }
+  window.addEventListener('resize', refit);
+  main.addEventListener('load', refit, true);   // images below an illustration change the space left once they load
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (DATA) fitIllustrations(); });
 
   // ---------- screen names (for titles) ----------
@@ -328,7 +342,6 @@
   }
 
   // ---------- screen history (only used to pick the slide direction) ----------
-  var menuLink = document.querySelector('.top-bar__menu');
   var trail = [];
   var first = true;
   function current() { var h = location.hash.replace(/^#\/?/, ''); return h ? '#/' + h : '#/'; }
@@ -368,9 +381,6 @@
     main.className = 'page' + (r.view === 'landing' ? ' page--landing' : r.view === 'index' ? ' page--menu' : '');
     void main.offsetWidth;
     main.innerHTML = html; main.classList.add(first ? 'first' : dir);
-
-    // Top bar: Menu=Hidden on the landing screen and on the main menu itself
-    if (menuLink) menuLink.hidden = r.view === 'landing' || r.view === 'index';
 
     document.title = title + ' · Kerry Lemon';
     trackScreen(here);

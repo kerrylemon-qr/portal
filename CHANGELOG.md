@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-13 — Shorter phone scroll, plant pages on desktop, system tidy
+
+- Phones: illustrations sit on a Landscape grid that hugs the picture (about 180px shorter per page). Kerry's and Jenny's portraits are at most 280 wide. The Ark Oval gallery is packed tighter on the Small grid (same photo sizes).
+- Main menu: shorter intro (from the QR CONTENT doc). On desktop the title now sits in the text column, like every other page.
+- No Menu link in the top bar (Home is on every page).
+- B Corp badge outlined in the grid colour instead of black.
+- Ark Oval desktop: the gallery's grid stops at the media column, so the gap to the text matches other pages.
+- Plant pages on desktop: Sabrina's scene without the corner plant, with the plant drawing below it at 45% of the scene's width, on the same grid, which runs the full length behind both. The drawing is trimmed of white margin so it shows whole. Phones keep the single full scene. Daisy GIF placeholder removed.
+- Change Log table: the last row has a line underneath, so the column lines don't stop short.
+- Typo fixes from the doc (jewellery, Pierce, friend's, in between, Credits intro).
+- Design system: every remaining raw value is now a token (icon size, focus width, list number width, page widths and bottom space, breakpoint, motion distances, portrait size on phones). Handwriting in Figma uses one variable, `font-family/hand-text`. READMEs rewritten.
+
+## 2026-12-13 — Handwriting on
+
+- "done!" marks replace "Seen" on the menu, the side index and the plant buttons, which also show the plant names in handwriting. The marks are smaller than in the mockup.
+- Quote slots below Kerry's introduction and on the Ark Oval page. They stay hidden until the real quotes arrive (preview them with ?preview).
+- Kerry's sign-off line was dropped.
+
 ## 2026-12-13 — Playful Plants illustrations, accessibility audit, handwriting mockup
 
 - Accessibility fixes from a full audit: the skip link no longer jumps back to the start screen. Kerry's logo, "Main menu", "Credits" and the credit links are bigger tap targets. On multi-page pathways the screen reader hears "page 2 of 2" with the heading. The two How to do a Rubbing pages have different tab titles. The dots in eyebrows are no longer read out.

@@ -41,6 +41,7 @@
   --dimensions-dim-0-5: 0.5px;
   --dimensions-dim-1: 1px;
   --dimensions-dim-2: 2px;
+  --dimensions-dim-3: 3px;
   --dimensions-dim-4: 4px;
   --dimensions-dim-6: 6px;
   --dimensions-dim-8: 8px;
@@ -53,13 +54,21 @@
   --dimensions-dim-24: 24px;
   --dimensions-dim-28: 28px;
   --dimensions-dim-32: 32px;
+  --dimensions-dim-36: 36px;
   --dimensions-dim-48: 48px;
   --dimensions-dim-52: 52px;
+  --dimensions-dim-56: 56px;
   --dimensions-dim-80: 80px;
   --dimensions-dim-92: 92px;
   --dimensions-dim-120: 120px;
+  --dimensions-dim-280: 280px;
   --dimensions-dim-340: 340px;
+  --dimensions-dim-640: 640px;
   --dimensions-dim-720: 720px;
+  --dimensions-dim-900: 900px;
+  --dimensions-dim-960: 960px;
+  --dimensions-dim-1000: 1000px;
+  --dimensions-dim-1068: 1068px;
 
   /* ---- Semantics (what components use) ---- */
   --colour-text-primary: var(--colour-neutral-neutral-900);
@@ -101,6 +110,18 @@
   --size-portrait-badge: var(--dimensions-dim-92);
   --shape-line-width: var(--dimensions-dim-1);
   --shape-grid-line-width: var(--dimensions-dim-0-5);
+  --layout-page-max-width: var(--dimensions-dim-1000);
+  --layout-landing-max-width: var(--dimensions-dim-1068);
+  --layout-text-max-width: var(--dimensions-dim-640);
+  --layout-wide-max-width: var(--dimensions-dim-900);
+  --layout-page-bottom: var(--dimensions-dim-56);
+  --layout-breakpoint-desktop: var(--dimensions-dim-960);
+  --size-icon: var(--dimensions-dim-16);
+  --size-list-number: var(--dimensions-dim-22);
+  --size-portrait-max-phone: var(--dimensions-dim-280);
+  --shape-focus-width: var(--dimensions-dim-3);
+  --motion-slide-distance: var(--dimensions-dim-36);
+  --motion-rise-distance: var(--dimensions-dim-14);
 
   /* ---- Text styles (one group of properties per Figma text style) ---- */
   --text-display-lg-family: var(--font-family-base);

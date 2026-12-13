@@ -29,7 +29,7 @@
       "illustration": true,
       "credit": "Illustration: Sabrina Tian"
     },
-    "intro": "This is an interactive experience to accompany the PORTAL sculpture. Click any of the pathways to learn more about the sculpture, artist, and surrounding nature. This experience allows us to show you all the content and material to enrich your experience of the sculpture and its story."
+    "intro": "This is an interactive experience to accompany the PORTAL sculpture. Choose a pathway to learn more about the sculpture, artist, and surrounding nature."
   },
   "pathways": [
     {
@@ -83,12 +83,7 @@
             }
           ]
         }
-      ],
-      "signoff": {
-        "text": "Thanks for stopping by. Come and sit on the bench!",
-        "by": "Kerry",
-        "placeholder": true
-      }
+      ]
     },
     {
       "slug": "associate-artist",
@@ -105,7 +100,8 @@
               "src": "assets/img/jenny-camp-profile.jpg",
               "alt": "Jenny Camp, with long copper hair and a fringe, in front of a wall sculpture: a pink crackle-glazed wall piece with blue edges and a blue knotted form.",
               "placeholder": "JennyCamp_profile.png",
-              "grid": 3
+              "grid": 3,
+              "portrait": true
             },
             {
               "type": "text",
@@ -118,12 +114,7 @@
             }
           ]
         }
-      ],
-      "signoff": {
-        "text": "Thanks for meeting Jenny. Look for her ideas in the stone!",
-        "by": "Kerry",
-        "placeholder": true
-      }
+      ]
     },
     {
       "slug": "sculpture-research",
@@ -233,12 +224,7 @@
             }
           ]
         }
-      ],
-      "signoff": {
-        "text": "Thanks for exploring the story of the Common!",
-        "by": "Kerry",
-        "placeholder": true
-      }
+      ]
     },
     {
       "slug": "playful-plants",
@@ -277,7 +263,25 @@
                   "placeholder": "Dandelion_illustration.png",
                   "grid": 3,
                   "illustration": true,
-                  "credit": "Illustration: Sabrina Tian"
+                  "credit": "Illustration: Sabrina Tian",
+                  "only": "phone"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/kl-pp-dandelion-scene.jpg",
+                  "alt": "Illustration of a child with curly pink hair blowing the seeds off a dandelion clock.",
+                  "placeholder": "Dandelion_illustration.png",
+                  "grid": 3,
+                  "illustration": true,
+                  "credit": "Illustration: Sabrina Tian",
+                  "only": "desktop"
+                },
+                {
+                  "type": "image",
+                  "only": "desktop",
+                  "src": "assets/img/kl-pp-dandelion-drawing.jpg",
+                  "alt": "Drawing of two dandelions on their stems.",
+                  "under": true
                 },
                 {
                   "type": "text",
@@ -329,7 +333,25 @@
                   "placeholder": "Blackberry_illustration.png",
                   "grid": 4,
                   "illustration": true,
-                  "credit": "Illustration: Sabrina Tian"
+                  "credit": "Illustration: Sabrina Tian",
+                  "only": "phone"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/kl-pp-blackberry-scene.jpg",
+                  "alt": "Illustration of a grinning child with berry juice round their mouth, holding a bunch of blackberries under a bramble.",
+                  "placeholder": "Blackberry_illustration.png",
+                  "grid": 4,
+                  "illustration": true,
+                  "credit": "Illustration: Sabrina Tian",
+                  "only": "desktop"
+                },
+                {
+                  "type": "image",
+                  "only": "desktop",
+                  "src": "assets/img/kl-pp-blackberry-drawing.jpg",
+                  "alt": "Drawing of blackberries on a leafy stem.",
+                  "under": true
                 },
                 {
                   "type": "text",
@@ -375,13 +397,25 @@
                   "placeholder": "Daisy_illustration.png",
                   "grid": 1,
                   "illustration": true,
-                  "credit": "Illustration: Sabrina Tian"
+                  "credit": "Illustration: Sabrina Tian",
+                  "only": "phone"
                 },
                 {
                   "type": "image",
-                  "src": null,
-                  "alt": "",
-                  "placeholder": "DaisyPickingMotion.gif"
+                  "src": "assets/img/kl-pp-daisy-scene.jpg",
+                  "alt": "Illustration of the two daisy games: for game 1, hands pull petals off a daisy, “he loves me, he loves me not”; for game 2, a hand holds a daisy beside a short daisy chain.",
+                  "placeholder": "Daisy_illustration.png",
+                  "grid": 1,
+                  "illustration": true,
+                  "credit": "Illustration: Sabrina Tian",
+                  "only": "desktop"
+                },
+                {
+                  "type": "image",
+                  "only": "desktop",
+                  "src": "assets/img/kl-pp-daisy-drawing.jpg",
+                  "alt": "Drawing of a daisy flower with pink-tipped petals.",
+                  "under": true
                 },
                 {
                   "type": "text",
@@ -416,7 +450,7 @@
                 },
                 {
                   "type": "text",
-                  "text": "This is a lovely piece of jewelery you can make for yourself or a loved one. You can make a crown, a bracelet, or whatever your heart desires!"
+                  "text": "This is a lovely piece of jewellery you can make for yourself or a loved one. You can make a crown, a bracelet, or whatever your heart desires!"
                 },
                 {
                   "type": "list",
@@ -425,7 +459,7 @@
                     "Pick as many daisies as you can! (Pick ones with long stems for the best results)",
                     "Take a single daisy, and using your nail pierce a hole through the stem lengthways.",
                     "Now, take a second daisy and feed its stem through the hole that you just made in the first one",
-                    "Pierece a hole in the second daisy’s stem and feed a third daisy through that one",
+                    "Pierce a hole in the second daisy’s stem and feed a third daisy through that one",
                     "Keep going till you either run out of daisies or your chain is as long as you want!"
                   ]
                 }
@@ -454,7 +488,25 @@
                   "placeholder": "Buttercup_illustration.png",
                   "grid": 2,
                   "illustration": true,
-                  "credit": "Illustration: Sabrina Tian"
+                  "credit": "Illustration: Sabrina Tian",
+                  "only": "phone"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/kl-pp-buttercup-scene.jpg",
+                  "alt": "Illustration of a smiling child with long pink hair holding a buttercup under their chin and saying “I love butter”.",
+                  "placeholder": "Buttercup_illustration.png",
+                  "grid": 2,
+                  "illustration": true,
+                  "credit": "Illustration: Sabrina Tian",
+                  "only": "desktop"
+                },
+                {
+                  "type": "image",
+                  "only": "desktop",
+                  "src": "assets/img/kl-pp-buttercup-drawing.jpg",
+                  "alt": "Drawing of buttercup flowers with their leaves.",
+                  "under": true
                 },
                 {
                   "type": "text",
@@ -464,13 +516,13 @@
                   "type": "list",
                   "ordered": true,
                   "items": [
-                    "Pick a buttercup and hold it under your friends chin",
+                    "Pick a buttercup and hold it under your friend’s chin",
                     "If the buttercup glows under their chin, then they like butter!"
                   ]
                 },
                 {
                   "type": "text",
-                  "text": "Unfortunately this game is a lie! Buttercups don’t actually reflect off your chin because you like butter. Instead, it is because these flowers have a very unique optical structure that makes them reflect light very intensely. The flowers have two reflective surfaces with an air gap inbetween them. Light passes through the yellow pigment, bounces off the air layer, and passes back through the pigment, making the yellow extra bright."
+                  "text": "Unfortunately this game is a lie! Buttercups don’t actually reflect off your chin because you like butter. Instead, it is because these flowers have a very unique optical structure that makes them reflect light very intensely. The flowers have two reflective surfaces with an air gap in between them. Light passes through the yellow pigment, bounces off the air layer, and passes back through the pigment, making the yellow extra bright."
                 },
                 {
                   "type": "text",
@@ -480,12 +532,7 @@
             }
           ]
         }
-      ],
-      "signoff": {
-        "text": "Thanks for exploring, go and find the dandelions on the bench!",
-        "by": "Kerry",
-        "placeholder": true
-      }
+      ]
     },
     {
       "slug": "rubbing",
@@ -589,12 +636,7 @@
             }
           ]
         }
-      ],
-      "signoff": {
-        "text": "Have fun with your rubbings, and show me what you make!",
-        "by": "Kerry",
-        "placeholder": true
-      }
+      ]
     },
     {
       "slug": "drawing-to-stone",
@@ -670,15 +712,10 @@
             }
           ]
         }
-      ],
-      "signoff": {
-        "text": "Thank you, Croydon, for making PORTAL with me.",
-        "by": "Kerry",
-        "placeholder": true
-      }
+      ]
     }
   ],
-  "creditsIntro": "Thank you to everyone involved in this project. Every contribution is meaningful and are what make this work special.",
+  "creditsIntro": "Thank you to everyone involved in this project. Every contribution is meaningful and they are what make this work special.",
   "credits": [
     {
       "role": "Client",
@@ -716,5 +753,5 @@
       "name": "Sabrina Tian"
     }
   ],
-  "handwriting": false
+  "handwriting": true
 }
